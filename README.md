@@ -12,7 +12,7 @@
 
 <p align="center">
   <b>Ambient light sync for Philips Hue, running entirely on a rooted TCL Android TV.</b><br>
-  Works with DRM-protected content, including Netflix.
+  Made for DRM-protected streaming too: Netflix, Prime Video, Disney+, Apple TV, HBO Max and more.
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 
 ## Features
 
-- **Works with DRM-protected content.** Protected video usually shows up as a black screen in capture-based tools. LumaSync TV switches to the TV's own color statistics, so your lights keep following Netflix. [How?](#how-it-works)
+- **Works with DRM-protected content.** Protected video usually shows up as a black screen in capture-based tools. LumaSync TV switches to the TV's own color statistics, so your lights keep following the movie. This does not depend on the app, so it should cover Netflix, Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll and others. See [what has been tested](#compatibility).
 - **Edge-accurate colors.** Each light follows the edge of the picture closest to it, using the positions you set in the Hue app.
 - **Low latency.** The picture is read about 70 ms before it reaches the panel, which offsets the color fade.
 - **Smooth fades.** Scene cuts blend quickly instead of snapping.
@@ -58,7 +58,7 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 |---|---|
 | YouTube, HDR and standard | ✅ Works |
 | Netflix (DRM-protected) | ✅ Works, with less detail than YouTube |
-| Other DRM-protected apps | ❔ Not tested, expected to work like Netflix |
+| Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll | ❔ Expected to work like Netflix, not tested yet |
 | HDMI inputs, game consoles | ❔ Not tested |
 
 LumaSync TV relies on two MediaTek components. To check that your TV has them:
@@ -239,7 +239,7 @@ Issues and pull requests are welcome. The most useful contributions right now:
 
 - **Compatibility reports** for other TCL models: model, firmware version, root method, and the result of the check above
 - **Translations** of the interface
-- **Tests with HDMI inputs** and other apps
+- **Tests with other streaming apps** (Prime Video, Disney+, Apple TV...) and HDMI inputs
 
 Before posting logs or screenshots, remove your bridge address, your keys and the names of your rooms.
 
@@ -257,4 +257,4 @@ Created and maintained by [@Jeeesuuus](https://github.com/Jeeesuuus).
 
 Released under the [MIT License](LICENSE).
 
-LumaSync TV is an independent project. It is not affiliated with or endorsed by Signify, Philips, TCL, MediaTek, Google, Netflix or the authors of the root tools. "Philips Hue" is a trademark of its owner and is used here only to describe compatibility.
+LumaSync TV is an independent project. It is not affiliated with or endorsed by Signify, Philips, TCL, MediaTek, Google, any streaming service or the authors of the root tools. "Philips Hue" and the other product names are trademarks of their owners, used here only to describe compatibility.
