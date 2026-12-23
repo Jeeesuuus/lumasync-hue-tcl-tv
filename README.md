@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
   <img alt="Root required" src="https://img.shields.io/badge/root-required-critical">
@@ -54,9 +55,11 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 
 ## Screenshots
 
-| Pairing | Settings | Paused |
-|---|---|---|
-| <img src="docs/app-pairing.jpg" alt="First start: the app lists the Hue Bridge found on the network"> | <img src="docs/app-menu.jpg" alt="Intensity menu open above the settings bar"> | <img src="docs/app-paused.jpg" alt="Sync paused: the landscape turns black and white"> |
+| Welcome | Pairing |
+|---|---|
+| <img src="docs/app-welcome.jpg" alt="First start: a black and white landscape and a Connect button"> | <img src="docs/app-pairing.jpg" alt="Waiting for the bridge button: the light around the screen shows the time left"> |
+| **Ready** | **Settings** |
+| <img src="docs/app-ready.jpg" alt="Bridge connected: the landscape turns to color and the lights are ready"> | <img src="docs/app-menu.jpg" alt="Intensity menu open above the settings bar"> |
 
 Bridge and room names are examples.
 
@@ -104,11 +107,11 @@ That project officially targets the TCL C855 on firmware `V643`. The 55C745 used
 
 ### 1. Install
 
-Download `LumaSyncTV-v0.1.0.apk` from the [Releases](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases) page, then install it from your computer:
+Download `LumaSyncTV-v0.1.0.apk` from the [latest release](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest), then install it from your computer:
 
 ```sh
 adb connect TV_IP:5555
-adb install LumaSyncTV-v0.1.0.apk
+adb install --user current LumaSyncTV-v0.1.0.apk
 ```
 
 ### 2. Grant root access
@@ -117,9 +120,9 @@ Open **LumaSync TV** on the TV, then allow it in your root manager.
 
 ### 3. Pair with your bridge
 
-1. Choose your bridge in the list. If it does not show up, enter its IP address.
-2. Press the round button on the bridge within a minute.
-3. Choose your entertainment area. If you only have one, it is selected for you.
+1. Choose **Connecter**. If you have several bridges, pick yours in the list.
+2. Press the round button on the bridge within a minute. The light around the screen shows the time left.
+3. Check the entertainment area shown in the bar, change it if needed, then choose **Commencer**.
 
 Sync starts right away, and starts again each time you open the app. You can turn that off in the options, at the right end of the bar.
 
@@ -214,7 +217,7 @@ adb logcat -s LumaSync
 <summary><b>The app does not find the bridge</b></summary>
 
 - Check that the bridge is powered on and on the same network as the TV.
-- Choose **Saisir son adresse IP** and enter the bridge address. You can find it in the Hue app, in the bridge settings.
+- Choose **Saisir l’adresse** and enter the bridge address. You can find it in the Hue app, in the bridge settings.
 </details>
 
 <details>

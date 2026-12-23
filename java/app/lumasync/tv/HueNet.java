@@ -59,11 +59,14 @@ public class HueNet {
         return new String(in.readAllBytes(), StandardCharsets.UTF_8);
     }
 
-    /** Zones de divertissement creees dans l'app Hue : {id, nom}. */
+    /** Zones de divertissement creees dans l'app Hue : {id, nom, nombre de lampes}. */
     public List<String[]> areas() throws Exception {
         org.json.JSONArray d = new org.json.JSONObject(rest("GET", "/clip/v2/resource/entertainment_configuration", null)).getJSONArray("data");
         List<String[]> l = new ArrayList<>();
-        for (int i = 0; i < d.length(); i++) l.add(new String[]{d.getJSONObject(i).getString("id"), d.getJSONObject(i).getJSONObject("metadata").getString("name")});
+        for (int i = 0; i < d.length(); i++) {
+            org.json.JSONObject z = d.getJSONObject(i); org.json.JSONArray lampes = z.optJSONArray("light_services");
+            l.add(new String[]{z.getString("id"), z.getJSONObject("metadata").getString("name"), String.valueOf(lampes == null ? 0 : lampes.length())});
+        }
         return l;
     }
 

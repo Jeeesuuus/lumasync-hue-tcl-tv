@@ -61,6 +61,6 @@ echo "APK : $APP/build/LumaSyncTV.apk ($(du -h build/LumaSyncTV.apk | cut -f1))"
 
 # 7. installation optionnelle (TV=adresse:5555 si plusieurs appareils)
 if [ "$1" = install ]; then
-  adb ${TV:+-s "$TV"} install -r -g build/LumaSyncTV.apk
+  adb ${TV:+-s "$TV"} install -r -g --user current build/LumaSyncTV.apk
   echo "installe."
 fi
