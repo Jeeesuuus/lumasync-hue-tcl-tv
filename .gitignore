@@ -1,0 +1,6 @@
+config.json
+build/
+libs/
+*.keystore
+*.apk
+.DS_Store
