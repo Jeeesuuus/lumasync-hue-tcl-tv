@@ -2,10 +2,11 @@
 # Compile l'APK LumaSync TV sans Gradle. Usage : ./build.sh [install]
 set -e
 APP="$(cd "$(dirname "$0")" && pwd)"; cd "$APP"
-SDK="${ANDROID_HOME:-$HOME/Library/Android/sdk}"; BT="$SDK/build-tools/34.0.0"
+SDK="$HOME/Library/Android/sdk"; [ -d "$SDK" ] || SDK="$HOME/Android/Sdk"   # macOS, sinon Linux
+SDK="${ANDROID_HOME:-$SDK}"; BT="$SDK/build-tools/34.0.0"
 AJAR="$SDK/platforms/android-34/android.jar"
 [ -x /usr/libexec/java_home ] && JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 17)}"
-export JAVA_HOME; J="$JAVA_HOME/bin"
+[ -n "$JAVA_HOME" ] && export JAVA_HOME; J="${JAVA_HOME:+$JAVA_HOME/bin/}"   # sans JAVA_HOME : le java du PATH
 [ -f config.json ] || { echo "Copie config.example.json vers config.json et remplis-le (voir README)."; exit 1; }
 
 # 0. BouncyCastle (DTLS-PSK), verifie par empreinte
@@ -13,7 +14,7 @@ mkdir -p libs
 while read -r sha nom; do
   f="libs/$nom-jdk18on-1.78.1.jar"
   [ -f "$f" ] || curl -fsSL -o "$f" "https://repo1.maven.org/maven2/org/bouncycastle/$nom-jdk18on/1.78.1/$nom-jdk18on-1.78.1.jar"
-  echo "$sha  $f" | shasum -a 256 -c - >/dev/null || { echo "Empreinte incorrecte : $f"; exit 1; }
+  python3 -c 'import hashlib,sys; sys.exit(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest() != sys.argv[2])' "$f" "$sha" || { echo "Empreinte incorrecte : $f"; exit 1; }
 done <<'SHA'
 add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7 bcprov
 483bd1582d3957adfe100747f22c6da0ff9532d6464f9c454181f99bfa44e52b bctls
@@ -39,17 +40,17 @@ PY
   --java build/gen --min-sdk-version 28 --target-sdk-version 34 build/res.zip
 
 # 3. Java -> classes
-if ! "$J/javac" -encoding UTF-8 -source 8 -target 8 -cp "$AJAR:libs/*" -d build/classes \
+if ! "${J}javac" -encoding UTF-8 -source 8 -target 8 -cp "$AJAR:libs/*" -d build/classes \
       $(find java build/gen -name '*.java') 2> build/javac.log; then
   grep -v "bootstrap class path" build/javac.log; echo "ECHEC compilation Java"; exit 1
 fi
 grep -v "bootstrap class path\|^1 warning\|^Note:" build/javac.log || true
 
 # 4. classes + BouncyCastle -> dex (multidex natif)
-"$J/jar" cf build/app.jar -C build/classes .
+"${J}jar" cf build/app.jar -C build/classes .
 "$BT/d8" --min-api 28 --lib "$AJAR" --output build/dex build/app.jar libs/*.jar
 
-# 4b. lecteur d'images natif (sans NDK : clang d'Apple + native/elf.py)
+# 4b. lecteur d'images natif (sans NDK : clang + native/elf.py)
 mkdir -p build/apk/lib/armeabi-v7a
 clang -target armv7a-none-linux-androideabi -mcpu=cortex-a53 -marm -Os -ffreestanding -fno-builtin -fno-stack-protector -fno-pic \
   -fno-unwind-tables -fno-asynchronous-unwind-tables -mfloat-abi=soft -Wall -c native/capture.c -o build/capture.o
@@ -63,7 +64,7 @@ cp build/base.apk build/unaligned.apk
 
 # 6. signature (cle debug locale)
 KS="$APP/debug.keystore"
-[ -f "$KS" ] || "$J/keytool" -genkeypair -keystore "$KS" -storepass android -keypass android \
+[ -f "$KS" ] || "${J}keytool" -genkeypair -keystore "$KS" -storepass android -keypass android \
   -alias dbg -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LumaSyncTV" >/dev/null 2>&1
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
   --ks-key-alias dbg --out build/LumaSyncTV.apk build/aligned.apk

@@ -86,7 +86,9 @@ That project officially targets the TCL C855 on firmware `V643`. The 55C745 used
 - A compatible rooted TV, reachable with `adb`
 - A Philips Hue Bridge that supports entertainment areas
 - An **entertainment area** created in the Hue app, with your lights placed where they really are
-- macOS with JDK 17, Python 3, clang, and Android SDK 34 (build-tools 34.0.0)
+- macOS or Linux (x86-64), with JDK 17, Python 3, clang, `zip`, `curl` and Android SDK 34 (build-tools 34.0.0)
+
+Builds are tested on macOS and Ubuntu 22.04. On Windows, WSL may work but is untested.
 
 ### 1. Get the code
 

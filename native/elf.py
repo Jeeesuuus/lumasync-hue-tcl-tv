@@ -1,4 +1,4 @@
-"""Emballe le .text d'un objet ARM en executable statique (pas d'editeur de liens ELF sur ce Mac)."""
+"""Emballe le .text d'un objet ARM en executable statique (evite le NDK)."""
 import struct, sys
 o = open(sys.argv[1], 'rb').read()
 shoff, = struct.unpack_from('<I', o, 32); n, istr = struct.unpack_from('<HH', o, 48)
