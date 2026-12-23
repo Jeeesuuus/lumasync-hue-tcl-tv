@@ -137,7 +137,7 @@ Open **LumaSync TV** on the TV and grant root access when asked.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     V[Video] --> P[TV picture processing] --> S[Panel]
     V -. "early read, about 70 ms ahead" .-> E
     S -. "screen read, true colors" .-> E
