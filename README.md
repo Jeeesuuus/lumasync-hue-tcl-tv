@@ -57,8 +57,7 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 | Source | Status |
 |---|---|
 | YouTube, HDR and standard | ✅ Works |
-| Netflix (DRM-protected) | ✅ Works, with less detail than YouTube |
-| Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll | ✅ Supported, same method as Netflix |
+| Netflix, Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll (DRM-protected) | ✅ Supported, with less detail than YouTube |
 | HDMI inputs, game consoles | ❔ Not tested |
 
 LumaSync TV relies on two MediaTek components. To check that your TV has them:
