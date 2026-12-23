@@ -91,8 +91,8 @@ That project officially targets the TCL C855 on firmware `V643`. The 55C745 used
 ### 1. Get the code
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-tv.git
-cd lumasync-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
+cd lumasync-hue-tcl-tv
 ```
 
 ### 2. Pair with your bridge
