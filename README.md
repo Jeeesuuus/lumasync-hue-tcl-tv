@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <b>Ambient light sync for Philips Hue, running entirely on a rooted TCL Android TV.</b>
+  <b>Ambient light sync for Philips Hue, running entirely on a rooted TCL Android TV.</b><br>
+  Works with DRM-protected content, including Netflix.
 </p>
 
 <p align="center">
@@ -34,11 +35,11 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 
 ## Features
 
+- **Works with DRM-protected content.** Protected video usually shows up as a black screen in capture-based tools. LumaSync TV switches to the TV's own color statistics, so your lights keep following Netflix. [How?](#how-it-works)
 - **Edge-accurate colors.** Each light follows the edge of the picture closest to it, using the positions you set in the Hue app.
 - **Low latency.** The picture is read about 70 ms before it reaches the panel, which offsets the color fade.
 - **Smooth fades.** Scene cuts blend quickly instead of snapping.
 - **Black bar detection.** Widescreen movies keep their colors.
-- **Fallback for protected video.** When the picture can't be captured, colors come from per-zone statistics instead.
 - **Remote-friendly interface.** Four intensity levels, brightness, video and game modes.
 - **Small and self-contained.** Plain Java and a little C. No Gradle, no NDK, no cloud and no telemetry.
 
@@ -56,7 +57,8 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 | Source | Status |
 |---|---|
 | YouTube, HDR and standard | ✅ Works |
-| Netflix (protected video) | ✅ Works through the fallback, with less detail |
+| Netflix (DRM-protected) | ✅ Works, with less detail than YouTube |
+| Other DRM-protected apps | ❔ Not tested, expected to work like Netflix |
 | HDMI inputs, game consoles | ❔ Not tested |
 
 LumaSync TV relies on two MediaTek components. To check that your TV has them:
@@ -152,7 +154,7 @@ flowchart TB
 3. **Fallback.** If the picture is protected, the TV's color statistics are read one edge at a time. A seven-zone setup refreshes in about 125 ms, and a Kalman filter fills the gaps.
 4. **Streaming.** Colors go to the bridge through the Hue Entertainment API over DTLS.
 
-**About protected video:** LumaSync TV does not bypass copy protection. It only reads color statistics for each zone, never the picture, and it does not record anything.
+**About DRM-protected content:** LumaSync TV does not bypass or remove copy protection. It only reads color statistics for each zone, never the picture, and it does not record anything.
 
 **About the early read:** the TV's capture tool refuses it in some cases. The app makes a local copy of that tool and skips one check (4 bytes). It verifies the checksum first and does without the early read if the tool is a different version. No vendor binary is distributed here.
 
