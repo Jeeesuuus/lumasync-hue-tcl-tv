@@ -239,6 +239,10 @@ Issues and pull requests are welcome. The most useful contributions right now:
 
 Before posting logs or screenshots, remove your bridge address, your keys and the names of your rooms.
 
+## Author
+
+Created and maintained by [@Jeeesuuus](https://github.com/Jeeesuuus).
+
 ## Acknowledgments
 
 - [Philiphall6](https://github.com/Philiphall6), for the TCL root and root manager used during testing
