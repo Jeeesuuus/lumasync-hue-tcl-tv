@@ -1,93 +1,252 @@
-# LumaSync TV
+<p align="center">
+  <img src="docs/banner.png" alt="LumaSync TV: the colors at the edge of the picture continue on the wall behind the TV" width="100%">
+</p>
 
-*Ambient light sync that runs entirely on a rooted TCL Android TV (tested only on the TCL 55C745): it reads the picture on screen and streams matching colors to Philips Hue lights, with no computer or HDMI box. Documentation and code comments are in French.*
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
+  <img alt="Root required" src="https://img.shields.io/badge/root-required-critical">
+  <img alt="Tested on TCL 55C745" src="https://img.shields.io/badge/tested%20on-TCL%2055C745-informational">
+  <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange">
+</p>
 
-LumaSync TV prolonge l'image de la télé avec tes lampes Hue. Tout tourne sur la télé : pas d'ordinateur, pas de boîtier HDMI.
+<p align="center">
+  <b>Ambient light sync for Philips Hue, running entirely on a rooted TCL Android TV.</b>
+</p>
 
-- Chaque lampe reprend la couleur du bord de l'image qu'elle prolonge, d'après sa position dans l'app Hue.
-- Environ 60 envois par seconde, en DTLS (API Hue Entertainment).
-- L'image est lue avant la fin du traitement de la télé (environ 70 ms d'avance), pour compenser le fondu.
-- Bandes noires détectées, réglages d'intensité et de luminosité, mode jeu.
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#compatibility">Compatibility</a> •
+  <a href="#getting-started">Getting started</a> •
+  <a href="#how-it-works">How it works</a> •
+  <a href="#troubleshooting">Troubleshooting</a> •
+  <a href="#contributing">Contributing</a>
+</p>
 
-## Ce qu'il faut
+---
 
-- Une **télé TCL rootée**, sous Android 14, à puce MediaTek. Voir le tableau ci-dessous.
-- Un pont Hue et une **zone de divertissement** créée dans l'app Hue.
-- Pour compiler : macOS, JDK 17, Android SDK 34 (build-tools 34.0.0), Python 3 et clang. Pas de Gradle ni de NDK.
+LumaSync TV reads the picture shown on your TV and streams matching colors to your Hue lights, about 60 times per second. Each light continues the part of the picture it sits next to, so the image seems to spill onto the wall.
 
-### Télés compatibles
+Everything runs on the TV itself. There is no computer to leave on and no HDMI box to buy.
 
-| Modèle | Système | Root | État |
+> [!WARNING]
+> **You need a rooted TCL TV.** So far, LumaSync TV has been tested on **one model only: the TCL 55C745**. Read [Compatibility](#compatibility) before you start.
+
+## Features
+
+- **Edge-accurate colors.** Each light follows the edge of the picture closest to it, using the positions you set in the Hue app.
+- **Low latency.** The picture is read about 70 ms before it reaches the panel, which offsets the color fade.
+- **Smooth fades.** Scene cuts blend quickly instead of snapping.
+- **Black bar detection.** Widescreen movies keep their colors.
+- **Fallback for protected video.** When the picture can't be captured, colors come from per-zone statistics instead.
+- **Remote-friendly interface.** Four intensity levels, brightness, video and game modes.
+- **Small and self-contained.** Plain Java and a little C. No Gradle, no NDK, no cloud and no telemetry.
+
+> [!NOTE]
+> The app interface, build messages and code comments are currently in French. Translations are welcome.
+
+## Compatibility
+
+| TV | Firmware | Root | Status |
 |---|---|---|---|
-| TCL 55C745 | Android 14, `V8-T653T01-LF1V643` | GhostLock + ReSukiSU | testé, fonctionne |
-| Autres TCL | – | – | **pas testé** |
+| **TCL 55C745** | Android 14, `V8-T653T01-LF1V643` | GhostLock + ReSukiSU | ✅ Tested |
+| Other TCL models | – | – | ❔ Not tested |
+| Other brands | – | – | ❔ Not tested, unlikely to work as is |
 
-**Pour l'instant, le projet n'a été testé que sur ce modèle, avec ce root.** Sur une autre télé, vérifie d'abord que ces deux fichiers existent :
+| Source | Status |
+|---|---|
+| YouTube, HDR and standard | ✅ Works |
+| Netflix (protected video) | ✅ Works through the fallback, with less detail |
+| HDMI inputs, game consoles | ❔ Not tested |
+
+LumaSync TV relies on two MediaTek components. To check that your TV has them:
 
 ```sh
 adb shell "su -c 'ls /vendor/bin/CaptureCmd.bin /sys/devices/platform/mtk-tvpqu/mtk_dbg_alg/alg_debug'"
 ```
 
-### Rooter la télé
+If either file is missing, LumaSync TV will not work fully on your TV.
 
-Ce projet ne contient pas de root. Il a été testé avec le travail de **Philiphall6** :
+### Rooting the TV
 
-- [ghostlock-tcl-T653T01-ROOT](https://github.com/Philiphall6/ghostlock-tcl-T653T01-ROOT) : le root temporaire ;
-- [ReSukiSU_AndroidTV_TCL](https://github.com/Philiphall6/ReSukiSU_AndroidTV_TCL) : l'app qui gère les accès root.
+This repository does not include a root method. LumaSync TV was tested with the work of [**Philiphall6**](https://github.com/Philiphall6):
 
-Ce dépôt annonce seulement la TCL C855 avec le système `V643`. La 55C745 testée ici a la même version du système. Lis bien ses consignes et ses avertissements avant de commencer. Le root disparaît à chaque redémarrage de la télé : il faut le refaire pour que la synchro remarche.
+- [ghostlock-tcl-T653T01-ROOT](https://github.com/Philiphall6/ghostlock-tcl-T653T01-ROOT): temporary root
+- [ReSukiSU_AndroidTV_TCL](https://github.com/Philiphall6/ReSukiSU_AndroidTV_TCL): root access manager
 
-## Configuration
+That project officially targets the TCL C855 on firmware `V643`. The 55C745 used here runs the same firmware version. Read its instructions and warnings first.
 
-1. Appuie sur le bouton du pont, puis dans les 30 secondes :
-   ```sh
-   curl -k https://ADRESSE_DU_PONT/api -d '{"devicetype":"lumasync#tv","generateclientkey":true}'
-   ```
-   La réponse donne `username` et `clientkey`.
-2. Trouve l'identifiant (`id`) de ta zone de divertissement :
-   ```sh
-   curl -k -H "hue-application-key: USERNAME" https://ADRESSE_DU_PONT/clip/v2/resource/entertainment_configuration
-   ```
-3. Copie `config.example.json` vers `config.json` et remplis les quatre valeurs.
+> [!CAUTION]
+> Rooting can crash or damage your TV and may void its warranty. This root is temporary: it is lost at every reboot, and sync stops until you root the TV again.
 
-> **Ne partage jamais l'APK que tu compiles, ni `config.json`.** Ils contiennent les clés de ton pont.
+## Getting started
 
-## Compiler et installer
+### Requirements
+
+- A compatible rooted TV, reachable with `adb`
+- A Philips Hue Bridge that supports entertainment areas
+- An **entertainment area** created in the Hue app, with your lights placed where they really are
+- macOS with JDK 17, Python 3, clang, and Android SDK 34 (build-tools 34.0.0)
+
+### 1. Get the code
 
 ```sh
-./build.sh                          # crée build/LumaSyncTV.apk
-TV=adresse_de_la_tele:5555 ./build.sh install
+git clone https://github.com/Jeeesuuus/lumasync-tv.git
+cd lumasync-tv
 ```
 
-Ouvre l'app sur la télé et accepte l'accès root.
+### 2. Pair with your bridge
 
-## Comment ça marche
-
-| Source | Utilisée pour | Fichiers |
-|---|---|---|
-| Capture matérielle MediaTek, à la sortie écran et avant traitement | la plupart des vidéos et les menus | `native/capture.c`, `native/bords.h` |
-| Compteur de couleurs du processeur d'image, une fenêtre par bord | les vidéos protégées, que la capture ne montre pas | `HueEngine.java` (`vise`, `mesure`) |
-
-- Pour les vidéos protégées, l'app ne lit que des statistiques de couleur par zone, jamais l'image. Elle ne contourne aucune protection et n'enregistre rien.
-- Pour la lecture en avance, l'app crée sur la télé une copie de l'outil de capture avec un test sauté (4 octets). Elle vérifie son empreinte : avec une autre version de l'outil, elle se passe d'avance. Aucun binaire du constructeur n'est fourni ici.
-
-## Tests
+Press the button on the bridge, then run this within 30 seconds:
 
 ```sh
+curl -k https://BRIDGE_IP/api -d '{"devicetype":"lumasync#tv","generateclientkey":true}'
+```
+
+The response contains your `username` and `clientkey`. Use the username to find the `id` of your entertainment area:
+
+```sh
+curl -k -H "hue-application-key: USERNAME" https://BRIDGE_IP/clip/v2/resource/entertainment_configuration
+```
+
+### 3. Configure
+
+```sh
+cp config.example.json config.json
+```
+
+| Key | Value |
+|---|---|
+| `bridge` | IP address of your Hue Bridge |
+| `username` | Application key from step 2 |
+| `clientkey` | Streaming key from step 2 |
+| `ent_config` | `id` of your entertainment area |
+
+### 4. Build and install
+
+```sh
+./build.sh                           # builds build/LumaSyncTV.apk
+TV=TV_IP:5555 ./build.sh install     # builds and installs on the TV
+```
+
+Open **LumaSync TV** on the TV and grant root access when asked.
+
+> [!IMPORTANT]
+> **Never share `config.json` or the APK you build.** Both contain the keys to your bridge. This is also why no prebuilt APK is provided.
+
+## How it works
+
+```mermaid
+flowchart LR
+    V[Video] --> P[TV picture processing] --> S[Panel]
+    V -. "early read, about 70 ms ahead" .-> E
+    S -. "screen read, true colors" .-> E
+    P -. "zone statistics, protected video" .-> E
+    E[Color engine] -->|"DTLS, 60 packets/s"| B[Hue Bridge] --> L((Lights))
+```
+
+1. **Two reads of the same picture.** The early read tells the engine when a color changes. The screen read shows what the panel really displays. The engine uses the second to correct the first.
+2. **Edge sampling.** Each light gets a band along the closest edge: 18% of the height at the top or bottom, 10% of the width on the sides. Vivid pixels weigh more than dull ones.
+3. **Fallback.** If the picture is protected, the TV's color statistics are read one edge at a time. A seven-zone setup refreshes in about 125 ms, and a Kalman filter fills the gaps.
+4. **Streaming.** Colors go to the bridge through the Hue Entertainment API over DTLS.
+
+**About protected video:** LumaSync TV does not bypass copy protection. It only reads color statistics for each zone, never the picture, and it does not record anything.
+
+**About the early read:** the TV's capture tool refuses it in some cases. The app makes a local copy of that tool and skips one check (4 bytes). It verifies the checksum first and does without the early read if the tool is a different version. No vendor binary is distributed here.
+
+### Project layout
+
+```text
+├── build.sh                 Build script, no Gradle needed
+├── config.example.json      Configuration template
+├── java/app/lumasync/tv/
+│   ├── HueEngine.java       Color engine, light mapping, self-test
+│   ├── HueNet.java          Hue REST API and DTLS streaming
+│   ├── SyncService.java     Capture, fallback and streaming threads
+│   └── MainActivity.java    TV interface
+├── native/
+│   ├── capture.c            Reads frames from the capture hardware
+│   ├── bords.h              Edge colors and black bar detection
+│   └── elf.py               Minimal linker, replaces the NDK
+├── res/                     App images and icons
+└── docs/                    Images for this page
+```
+
+### Tests
+
+```sh
+# Edge colors and black bars
 clang -O2 -Wall -Wno-misleading-indentation native/test_bords.c -o /tmp/test_bords && /tmp/test_bords
-javac -encoding UTF-8 -d /tmp/lumasync java/app/lumasync/tv/HueEngine.java && java -ea -cp /tmp/lumasync app.lumasync.tv.HueEngine
+
+# Color engine
+javac -encoding UTF-8 -d /tmp/lumasync java/app/lumasync/tv/HueEngine.java
+java -ea -cp /tmp/lumasync app.lumasync.tv.HueEngine
 ```
 
-## Limites et risques
+## Troubleshooting
 
-- Rooter une télé peut la faire planter, l'abîmer ou annuler sa garantie. Tu utilises ce projet à tes risques.
-- La télé n'a que 3 circuits de capture. S'ils se bloquent, l'app passe sur le compteur ; redémarrer la télé les libère (le root sera à refaire).
-- Le pont n'accepte qu'une synchro à la fois.
-- L'app accepte le certificat du pont sans le vérifier : utilise-la sur un réseau de confiance.
-- L'avance (`AVANCE`, 68 ms) a été mesurée sur la TCL 55C745 seulement.
+Start with the logs:
 
-## Licence
+```sh
+adb logcat -s LumaSync
+```
 
-Code sous licence MIT (voir `LICENSE`). Deux icônes viennent de Material Icons (Google, Apache 2.0). BouncyCastle est téléchargé à la compilation et garde sa propre licence.
+| Log message | Meaning |
+|---|---|
+| `image entière en avance` | Best mode: early read and screen read are both active |
+| `image entière` | Screen read only, so lights react slightly later |
+| `vidéo protégée ou absente` | Fallback mode, or nothing is playing |
+| `reconnexion...` | The bridge is unreachable or still closing the previous session |
 
-Projet indépendant, sans lien avec Signify, Philips, TCL, MediaTek ou les auteurs du root. « Philips Hue » est une marque de son propriétaire, citée seulement pour indiquer la compatibilité.
+<details>
+<summary><b>The lights don't react at all</b></summary>
+
+- Check that the TV is still rooted. Root is lost at every reboot.
+- Check that LumaSync TV is allowed in your root manager.
+- Stop any other app or device that syncs with the bridge. It only accepts one sync session at a time.
+</details>
+
+<details>
+<summary><b>Colors are less precise in every app, even YouTube</b></summary>
+
+The TV only has three capture circuits, and they can get stuck. Reboot the TV to free them, then root it again. You can also try restarting the capture service, which worked on the 55C745:
+
+```sh
+adb shell "su -c 'setprop ctl.restart capture-hal-1-0'"
+```
+</details>
+
+<details>
+<summary><b>The lights are early or late</b></summary>
+
+Try another intensity level first: higher levels fade faster. The 68 ms lead was measured on the 55C745, so other models may need a different value for `AVANCE` in `HueEngine.java`.
+</details>
+
+## Known limitations
+
+- Tested by one person, on one TV model.
+- The app accepts the bridge's certificate without verifying it. Use it on a network you trust.
+- The bridge keys are built into the APK, so changing bridge means building again.
+- In fallback mode, black bars are not detected. The top and bottom 14% of the screen are always skipped.
+
+## Contributing
+
+Issues and pull requests are welcome. The most useful contributions right now:
+
+- **Compatibility reports** for other TCL models: model, firmware version, root method, and the result of the check above
+- **Translations** of the interface
+- **Tests with HDMI inputs** and other apps
+
+Before posting logs or screenshots, remove your bridge address, your keys and the names of your rooms.
+
+## Acknowledgments
+
+- [Philiphall6](https://github.com/Philiphall6), for the TCL root and root manager used during testing
+- [Bouncy Castle](https://www.bouncycastle.org/), for DTLS. It is downloaded at build time and keeps its own license.
+- [Material Icons](https://github.com/google/material-design-icons) by Google, for two icons (Apache 2.0)
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+LumaSync TV is an independent project. It is not affiliated with or endorsed by Signify, Philips, TCL, MediaTek, Google, Netflix or the authors of the root tools. "Philips Hue" is a trademark of its owner and is used here only to describe compatibility.
