@@ -18,11 +18,11 @@ public class SyncService extends Service {
     static final String NODE = "/sys/devices/platform/mtk-tvpqu/mtk_dbg_alg/alg_debug";
     static final String RUN  = "/data/local/tmp/lumasync.run";   // sentinelle : le balayage tourne tant qu'elle existe
 
-    // intensite : Subtile, Moderee, Elevee, Intense = couleurs plus vives et transitions plus rapides (TAU en s)
+    // intensite : Subtile, Moderee, Elevee, Extreme = couleurs plus vives et transitions plus rapides (TAU en s)
     static final double[] SATURATION = {1.2, 1.4, 1.6, 2.1}, TAU = {0.25, 0.15, 0.085, 0.05};
     static final double[] SAT_VUE = {0.9, 1.1, 1.3, 1.5}, TAU_VUE = {0.35, 0.2, 0.12, 0.07};   // image entiere : duree des fondus (90 % en ~2,6 x)
-    // couleurs de l'aurore de gauche a droite, pour les lampes quand l'app est a l'ecran
-    static final int[][] AURORE = {{0,0,110},{0,70,130},{0,175,130},{0,110,120},{0,150,145},{0,180,170},{0,140,160},{0,95,180},{0,100,210}};
+    // couleurs du paysage de gauche a droite, pour les lampes quand l'app est a l'ecran
+    static final int[][] PAYSAGE = {{90,0,170},{150,0,170},{200,20,140},{220,50,90},{240,90,40},{250,140,30},{230,140,60},{60,140,150},{0,130,150}};
 
     private final HueEngine engine = new HueEngine();
     private volatile long derniereImage;                         // nanoTime de la derniere couleur lue
@@ -136,8 +136,7 @@ public class SyncService extends Service {
     // --- envoi DTLS 60 Hz ---
     private void senderLoop() {
         while (alive) {
-            String ent = prefs.getString("ent", HueConfig.ENT);          // zone choisie dans les reglages
-            HueNet net = new HueNet(HueConfig.BRIDGE, HueConfig.KEY, HueConfig.PSK, ent);
+            HueNet net = HueNet.de(prefs);                               // pont et zone choisis dans l'app
             DTLSTransport dtls = null;
             try {
                 net.loadChannels();
@@ -148,9 +147,9 @@ public class SyncService extends Service {
                 for (int i = 0; i < x.length; i++) for (int v : HueEngine.bord(net.posX[i], net.posZ[i])) b.append(String.format("%02x", v));
                 bords = b.toString();
                 long t = System.nanoTime(), avant = t; int frames = 0;
-                while (alive && ent.equals(prefs.getString("ent", HueConfig.ENT))) {
+                while (alive && net.ent.equals(prefs.getString("ent", ""))) {
                     long now = System.nanoTime();
-                    if (now - derniereImage > 1_000_000_000L) engine.fixe(MainActivity.visible ? AURORE : null);   // aucune video : aurore dans l'app, sinon eteint
+                    if (now - derniereImage > 1_000_000_000L) engine.fixe(MainActivity.visible ? PAYSAGE : null);   // aucune video : paysage dans l'app, sinon eteint
                     byte[] p = HueEngine.packet(net.ent, net.channels, engine.rendu(x, (now - avant) / 1e9, now));
                     avant = now;
                     dtls.send(p, 0, p.length);

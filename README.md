@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="#features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
   <a href="#compatibility">Compatibility</a> •
   <a href="#getting-started">Getting started</a> •
   <a href="#how-it-works">How it works</a> •
@@ -30,6 +31,10 @@ LumaSync TV reads the picture shown on your TV and streams matching colors to yo
 
 Everything runs on the TV itself. There is no computer to leave on and no HDMI box to buy.
 
+<p align="center">
+  <img src="docs/app-wave.webp" alt="Turning sync on: a wave of color spreads from the power button and brings the black and white landscape to life" width="720">
+</p>
+
 > [!WARNING]
 > **You need a rooted TCL TV.** So far, LumaSync TV has been tested on **one model only: the TCL 55C745**. Read [Compatibility](#compatibility) before you start.
 
@@ -40,11 +45,20 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 - **Low latency.** The picture is read about 70 ms before it reaches the panel, which offsets the color fade.
 - **Smooth fades.** Scene cuts blend quickly instead of snapping.
 - **Black bar detection.** Widescreen movies keep their colors.
-- **Remote-friendly interface.** Four intensity levels, brightness, video and game modes.
+- **Pairing on the TV.** The app finds your Hue Bridge. Press its button, choose an entertainment area, and you are done.
+- **Remote-friendly interface.** One bar for everything: four intensity levels, brightness, film and game modes, and your entertainment areas.
 - **Small and self-contained.** Plain Java and a little C. No Gradle, no NDK, no cloud and no telemetry.
 
 > [!NOTE]
 > The app interface, build messages and code comments are currently in French. Translations are welcome.
+
+## Screenshots
+
+| Pairing | Settings | Paused |
+|---|---|---|
+| <img src="docs/app-pairing.jpg" alt="First start: the app lists the Hue Bridge found on the network"> | <img src="docs/app-menu.jpg" alt="Intensity menu open above the settings bar"> | <img src="docs/app-paused.jpg" alt="Sync paused: the landscape turns black and white"> |
+
+Bridge and room names are examples.
 
 ## Compatibility
 
@@ -85,57 +99,45 @@ That project officially targets the TCL C855 on firmware `V643`. The 55C745 used
 ### Requirements
 
 - A compatible rooted TV, reachable with `adb`
-- A Philips Hue Bridge that supports entertainment areas
+- A Philips Hue Bridge that supports entertainment areas, on the same network as the TV
 - An **entertainment area** created in the Hue app, with your lights placed where they really are
-- macOS or Linux (x86-64), with JDK 17, Python 3, clang, `zip`, `curl` and Android SDK 34 (build-tools 34.0.0)
 
-Builds are tested on macOS and Ubuntu 22.04. On Windows, WSL may work but is untested.
+### 1. Install
 
-### 1. Get the code
+Download `LumaSyncTV-v0.1.0.apk` from the [Releases](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases) page, then install it from your computer:
+
+```sh
+adb connect TV_IP:5555
+adb install LumaSyncTV-v0.1.0.apk
+```
+
+### 2. Grant root access
+
+Open **LumaSync TV** on the TV, then allow it in your root manager.
+
+### 3. Pair with your bridge
+
+1. Choose your bridge in the list. If it does not show up, enter its IP address.
+2. Press the round button on the bridge within a minute.
+3. Choose your entertainment area. If you only have one, it is selected for you.
+
+Sync starts right away, and starts again each time you open the app. You can turn that off in the options, at the right end of the bar.
+
+> [!NOTE]
+> The keys to your bridge stay in the app's private storage on the TV. They are not in the APK and are never sent anywhere else.
+
+### Build from source
+
+You need macOS or Linux (x86-64), with JDK 17, Python 3, clang, `zip`, `curl` and Android SDK 34 (build-tools 34.0.0). Builds are tested on macOS and Ubuntu 22.04. On Windows, WSL may work but is untested.
 
 ```sh
 git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
 cd lumasync-hue-tcl-tv
-```
-
-### 2. Pair with your bridge
-
-Press the button on the bridge, then run this within 30 seconds:
-
-```sh
-curl -k https://BRIDGE_IP/api -d '{"devicetype":"lumasync#tv","generateclientkey":true}'
-```
-
-The response contains your `username` and `clientkey`. Use the username to find the `id` of your entertainment area:
-
-```sh
-curl -k -H "hue-application-key: USERNAME" https://BRIDGE_IP/clip/v2/resource/entertainment_configuration
-```
-
-### 3. Configure
-
-```sh
-cp config.example.json config.json
-```
-
-| Key | Value |
-|---|---|
-| `bridge` | IP address of your Hue Bridge |
-| `username` | Application key from step 2 |
-| `clientkey` | Streaming key from step 2 |
-| `ent_config` | `id` of your entertainment area |
-
-### 4. Build and install
-
-```sh
 ./build.sh                           # builds build/LumaSyncTV.apk
 TV=TV_IP:5555 ./build.sh install     # builds and installs on the TV
 ```
 
-Open **LumaSync TV** on the TV and grant root access when asked.
-
-> [!IMPORTANT]
-> **Never share `config.json` or the APK you build.** Both contain the keys to your bridge. This is also why no prebuilt APK is provided.
+Your build is signed with your own key. If the release version is already installed, uninstall it first.
 
 ## How it works
 
@@ -161,10 +163,9 @@ flowchart TB
 
 ```text
 ├── build.sh                 Build script, no Gradle needed
-├── config.example.json      Configuration template
 ├── java/app/lumasync/tv/
 │   ├── HueEngine.java       Color engine, light mapping, self-test
-│   ├── HueNet.java          Hue REST API and DTLS streaming
+│   ├── HueNet.java          Pairing, Hue REST API and DTLS streaming
 │   ├── SyncService.java     Capture, fallback and streaming threads
 │   └── MainActivity.java    TV interface
 ├── native/
@@ -210,6 +211,13 @@ adb logcat -s LumaSync
 </details>
 
 <details>
+<summary><b>The app does not find the bridge</b></summary>
+
+- Check that the bridge is powered on and on the same network as the TV.
+- Choose **Saisir son adresse IP** and enter the bridge address. You can find it in the Hue app, in the bridge settings.
+</details>
+
+<details>
 <summary><b>Colors are less precise in every app, even YouTube</b></summary>
 
 The TV only has three capture circuits, and they can get stuck. Reboot the TV to free them, then root it again. You can also try restarting the capture service, which worked on the 55C745:
@@ -229,7 +237,6 @@ Try another intensity level first: higher levels fade faster. The 68 ms lead was
 
 - Tested by one person, on one TV model.
 - The app accepts the bridge's certificate without verifying it. Use it on a network you trust.
-- The bridge keys are built into the APK, so changing bridge means building again.
 - In fallback mode, black bars are not detected. The top and bottom 14% of the screen are always skipped.
 
 ## Contributing
@@ -249,8 +256,7 @@ Created and maintained by [@Jeeesuuus](https://github.com/Jeeesuuus).
 ## Acknowledgments
 
 - [Philiphall6](https://github.com/Philiphall6), for the TCL root and root manager used during testing
-- [Bouncy Castle](https://www.bouncycastle.org/), for DTLS. It is downloaded at build time and keeps its own license.
-- [Material Icons](https://github.com/google/material-design-icons) by Google, for two icons (Apache 2.0)
+- [Bouncy Castle](https://www.bouncycastle.org/), for DTLS. It keeps its own license, see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 ## License
 

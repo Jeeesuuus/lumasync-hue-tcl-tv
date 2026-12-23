@@ -7,7 +7,6 @@ SDK="${ANDROID_HOME:-$SDK}"; BT="$SDK/build-tools/34.0.0"
 AJAR="$SDK/platforms/android-34/android.jar"
 [ -x /usr/libexec/java_home ] && JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 17)}"
 [ -n "$JAVA_HOME" ] && export JAVA_HOME; J="${JAVA_HOME:+$JAVA_HOME/bin/}"   # sans JAVA_HOME : le java du PATH
-[ -f config.json ] || { echo "Copie config.example.json vers config.json et remplis-le (voir README)."; exit 1; }
 
 # 0. BouncyCastle (DTLS-PSK), verifie par empreinte
 mkdir -p libs
@@ -22,17 +21,6 @@ d9fa56f97b0f761ce3bc8d9d74c5d7137a987bf5bd3abfe1003f9bafa45a1d2f bcutil
 SHA
 PKG=app/lumasync/tv
 rm -rf build; mkdir -p build/gen/$PKG build/classes build/dex
-
-# 1. config bakee depuis config.json (secrets de l'utilisateur, dans l'APK)
-python3 - config.json > build/gen/$PKG/HueConfig.java <<'PY'
-import json,sys
-c=json.load(open(sys.argv[1]))
-print("package app.lumasync.tv;")
-print("public final class HueConfig {")
-for k,v in (("BRIDGE","bridge"),("KEY","username"),("PSK","clientkey"),("ENT","ent_config")):
-    print(f'  public static final String {k} = "{c[v]}";')
-print("}")
-PY
 
 # 2. ressources -> R.java + base.apk
 "$BT/aapt2" compile --dir res -o build/res.zip
@@ -59,7 +47,8 @@ python3 native/elf.py build/capture.o build/apk/lib/armeabi-v7a/libcapture.so
 # 5. dex -> dans l'APK, puis alignement
 cp build/base.apk build/unaligned.apk
 (cd build/dex && zip -q -X "$APP/build/unaligned.apk" classes*.dex)
-(cd build/apk && zip -q -X -r "$APP/build/unaligned.apk" lib)
+mkdir -p build/apk/assets && cp LICENSE THIRD_PARTY_NOTICES.txt build/apk/assets/
+(cd build/apk && zip -q -X -r "$APP/build/unaligned.apk" lib assets)
 "$BT/zipalign" -f -p 4 build/unaligned.apk build/aligned.apk
 
 # 6. signature (cle debug locale)

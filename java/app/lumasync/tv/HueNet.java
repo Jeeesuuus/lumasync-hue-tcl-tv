@@ -19,6 +19,18 @@ public class HueNet {
     public HueNet(String bridge, String key, String psk, String ent) {
         this.bridge = bridge; this.key = key; this.psk = psk; this.ent = ent;
     }
+    /** Pont associe depuis les reglages, garde dans les preferences de l'app. */
+    static HueNet de(android.content.SharedPreferences p) {
+        return new HueNet(p.getString("bridge", ""), p.getString("key", ""), p.getString("psk", ""), p.getString("ent", ""));
+    }
+
+    /** Demande des cles au pont : {cle d'application, cle de flux}, ou null tant que son bouton n'est pas presse. */
+    public static String[] associe(String bridge) throws Exception {
+        org.json.JSONObject r = new org.json.JSONArray(new HueNet(bridge, "", "", "").rest("POST", "/api", "{\"devicetype\":\"lumasync#tv\",\"generateclientkey\":true}")).getJSONObject(0);
+        if (r.has("success")) return new String[]{r.getJSONObject("success").getString("username"), r.getJSONObject("success").getString("clientkey")};
+        if (r.getJSONObject("error").getInt("type") == 101) return null;
+        throw new IOException("association refusee : " + r);
+    }
 
     static byte[] hex(String s) {
         byte[] b = new byte[s.length() / 2];
