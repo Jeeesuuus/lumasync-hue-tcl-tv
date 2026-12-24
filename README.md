@@ -107,11 +107,11 @@ That project officially targets the TCL C855 on firmware `V643`. The 55C745 used
 
 ### 1. Install
 
-Download `LumaSyncTV-v0.1.0.apk` from the [latest release](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest), then install it from your computer:
+Download `LumaSyncTV-v0.1.1.apk` from the [latest release](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest), then install it from your computer:
 
 ```sh
 adb connect TV_IP:5555
-adb install --user current LumaSyncTV-v0.1.0.apk
+adb install --user current LumaSyncTV-v0.1.1.apk
 ```
 
 ### 2. Grant root access

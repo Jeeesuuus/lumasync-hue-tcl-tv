@@ -44,6 +44,7 @@ __attribute__((used, noreturn)) static void principal(long *pile) {
     int fils = sys(2, 0, 0, 0, 0, 0, 0);
     if (fils == 0) {
         sys(172, 1, 2, 0, 0, 0, 0);                         /* PR_SET_PDEATHSIG = SIGINT : ni orphelin, ni circuit bloque */
+        sys(63, 3, 0, 0, 0, 0, 0);                          /* l'outil passe son stdin au service de capture : SELinux refuse le tube de l'app, et le tampon n'est jamais rempli */
         sys(63, 3, 1, 0, 0, 0, 0); sys(63, 3, 2, 0, 0, 0, 0);
         sys(11, (long)argv[2], (long)(argv + 2), (long)envp, 0, 0, 0); quitter(3, 0);
     }
