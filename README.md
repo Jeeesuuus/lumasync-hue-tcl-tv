@@ -14,7 +14,7 @@
 <p align="center">
   <b>Ambient light sync for Philips Hue, running entirely on a rooted TCL Android TV.</b><br>
   Made for DRM-protected streaming too: Netflix, Prime Video, Disney+, Apple TV, HBO Max and more.<br>
-  Also follows a PlayStation 5 over HDMI, with HDCP left on.
+  Also follows HDMI devices such as consoles, players and TV boxes, with HDCP left on.
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 ## Features
 
 - **Works with DRM-protected content.** Protected video usually shows up as a black screen in capture-based tools. LumaSync TV switches to the TV's own color statistics, so your lights keep following the movie. This does not depend on the app, so it covers Netflix, Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll and others. See [Compatibility](#compatibility).
-- **Works over HDMI.** Your lights follow a console plugged into the TV, with HDCP left on. Tested with a PlayStation 5 in 4K HDR.
+- **Works with HDMI devices, HDCP included.** Your lights follow what is plugged into the TV: game console, Blu-ray player, TV box or computer. The app reads the TV's own color statistics, so it does not depend on the device. See [Compatibility](#compatibility) for what has been tested.
 - **Edge-accurate colors.** Each light follows the edge of the picture closest to it, using the positions you set in the Hue app.
 - **Low latency.** In the TV's own apps, the picture is read about 70 ms before it reaches the panel, which offsets the color fade. Protected video and HDMI do not have this early read.
 - **Smooth fades.** Scene cuts blend quickly instead of snapping.
@@ -77,8 +77,8 @@ Bridge and room names are examples.
 |---|---|
 | YouTube, HDR and standard | ✅ Works |
 | Netflix, Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll (DRM-protected) | ✅ Supported, with less detail than YouTube |
-| PlayStation 5 over HDMI, 4K 60 Hz HDR, HDCP on | ✅ Works, with less detail than YouTube. Tested with Netflix on the console |
-| Other HDMI devices, 120 Hz, VRR | ❔ Not tested |
+| HDMI devices, HDCP included | ✅ Supported, with less detail than YouTube. Tested with a PlayStation 5 in 4K 60 Hz HDR, HDCP 2.2 on |
+| HDMI at 120 Hz or with VRR | ❔ Not tested |
 
 LumaSync TV relies on two MediaTek components. To check that your TV has them:
 
@@ -255,7 +255,7 @@ Try another intensity level first: higher levels fade faster. The 68 ms lead was
 
 - Tested by one person, on one TV model.
 - The app accepts the bridge's certificate without verifying it. Use it on a network you trust.
-- HDMI was tested with one console, and only works on TVs with the same picture service as the 55C745.
+- HDMI was tested with one device, and only works on TVs with the same picture service as the 55C745.
 - Over HDMI, one edge is measured per frame, so lights react a little later than with YouTube.
 - In fallback mode and over HDMI, black bars are not detected. The top and bottom 14% of the screen are always skipped.
 
@@ -266,7 +266,7 @@ Issues and pull requests are welcome. The most useful contributions right now:
 - **Compatibility reports** for other TCL models: model, firmware version, root method, and the result of the check above
 - **Translations** of the interface
 - **Feedback on streaming apps** other than Netflix and YouTube
-- **Feedback on HDMI devices**: games, other consoles, 120 Hz and VRR
+- **Feedback on HDMI devices**: consoles, players, TV boxes, computers, 120 Hz and VRR
 
 Before posting logs or screenshots, remove your bridge address, your keys and the names of your rooms.
 
