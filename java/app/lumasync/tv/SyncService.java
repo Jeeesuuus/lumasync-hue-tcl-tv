@@ -7,7 +7,7 @@ import android.util.Log;
 import java.io.*;
 import org.bouncycastle.tls.DTLSTransport;
 
-/** Service toujours actif : lit l'image (capture materielle, ou compteur PQ si elle est protegee ; root) et streame les couleurs au pont en DTLS. */
+/** Service toujours actif : lit l'image (capture materielle, ou compteur PQ si elle est protegee ou vient du HDMI ; root) et streame les couleurs au pont en DTLS. */
 public class SyncService extends Service {
     public static volatile SyncService INSTANCE;
     public static volatile String status = "arrêté";
@@ -105,6 +105,7 @@ public class SyncService extends Service {
     // --- secours : lecture des zones via le compteur PQ (root) ---
     private void sweepLoop() {
         sleep(2500);                                             // laisse sa chance a la capture
+        boolean direct = false, possible = true;                 // direct : journal du noyau vide (HDMI), lecture par Compteur
         while (alive) {
             int[][] fenetres = engine.fenetres();
             if (fenetres.length == 0 || !engine.compteurUtile(System.nanoTime())) { sleep(100); continue; }
@@ -114,13 +115,18 @@ public class SyncService extends Service {
                 Thread.sleep(300);
                 exec(": > " + RUN);                                              // (re)cree la sentinelle
                 String nonce = "lumasync-" + System.nanoTime();
-                su = new ProcessBuilder("/system/bin/su", "-c", engine.sweepScript(nonce, RUN)).redirectErrorStream(true).start();
+                su = new ProcessBuilder("/system/bin/su", "-c", direct ? compteur(nonce, fenetres) : engine.sweepScript(nonce, RUN)).redirectErrorStream(true).start();
                 BufferedReader r = new BufferedReader(new InputStreamReader(su.getInputStream()));
-                String line;
+                String line = null;
                 while (alive && (line = r.readLine()) != null) {
                     if (!seen) { if (line.contains(nonce)) { seen = true; rootError = false; } continue; }
                     engine.feed(line, (z, rgb, t) -> { derniereImage = System.nanoTime(); engine.mesure(z, rgb, t, derniereImage); });
-                    if (engine.fenetres() != fenetres || !engine.compteurUtile(System.nanoTime())) break;   // a relancer, ou plus utile
+                    if (engine.fenetres() != fenetres || !engine.compteurUtile(System.nanoTime())) { direct = false; break; }   // a relancer, ou plus utile
+                    if (!direct && possible && engine.journalVide()) { direct = true; Log.i(TAG, "journal vide : lecture par le service image"); break; }
+                }
+                if (direct && line == null) {                                        // Compteur s'est arrete seul
+                    direct = false;
+                    if (alive && su.waitFor(2, java.util.concurrent.TimeUnit.SECONDS) && su.exitValue() == 9) { possible = false; Log.w(TAG, "lecture HDMI impossible sur cette TV"); }
                 }
                 su.destroy();
             } catch (Exception e) {
@@ -131,6 +137,12 @@ public class SyncService extends Service {
         }
         exec("rm -f " + RUN + "; echo 'PQ_SETYHSLWIN 0 V 0' > " + NODE);   // le balayage s'arrete, fenetre normale
         if (su != null) su.destroy();
+    }
+
+    private String compteur(String nonce, int[][] fenetres) {
+        StringBuilder b = new StringBuilder("echo " + nonce + "; CLASSPATH=" + getPackageCodePath() + " exec app_process / app.lumasync.tv.Compteur");
+        for (int[] f : fenetres) b.append(" '").append(f[0]).append(' ').append(f[1]).append(' ').append(f[2]).append(' ').append(f[3]).append('\'');
+        return b.toString();
     }
 
     // --- envoi DTLS 60 Hz ---

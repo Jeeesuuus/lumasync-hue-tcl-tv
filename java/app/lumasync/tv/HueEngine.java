@@ -119,7 +119,20 @@ public class HueEngine {
     private int[] hue, sat, y;
     public interface ZoneSink { void color(int zone, int[] rgb, double t); }   // t = horloge noyau, en s
 
+    private int vides;
+    private volatile boolean hdmi;                      // mesures de Compteur : elles arrivent plus tard, le rendu compense (fondu plus court, legere anticipation)
+    /** Le journal du noyau ne donne que des mesures vides (entree HDMI) : passer par Compteur. */
+    public boolean journalVide() { return vides >= 60; }
+
     public void feed(String line, ZoneSink sink) {
+        if (line.startsWith("C ")) {                                           // ligne de Compteur
+            String[] m = line.split(" "); if (m.length != 60) return;
+            int[] h = new int[25], s = new int[32]; double luma, t;
+            try { t = Long.parseLong(m[1]) / 1e6; luma = Double.parseDouble(m[2]); for (int i = 0; i < 25; i++) h[i] = Integer.parseInt(m[3 + i]); for (int i = 0; i < 32; i++) s[i] = Integer.parseInt(m[28 + i]); }
+            catch (NumberFormatException e) { return; }
+            int n = 0; for (int v : h) n += v; vides = 0; hdmi = true;
+            classe(n, h, s, luma, t, sink); return;
+        }
         int b = line.indexOf(';'); double t = 0;
         if (b >= 0) {                                                          // prefixe kmsg "p,seq,microsecondes,-;"
             String[] h = line.substring(0, b).split(",");
@@ -140,15 +153,19 @@ public class HueEngine {
         int sh = 0, ss = 0, sy = 0;
         for (int v : hue) sh += v; for (int v : sat) ss += v; for (int v : y) sy += v;
         int[] localHue = hue, localSat = sat, localY = y; hue = null;                 // mesure terminee
+        vides = sh + ss + sy == 0 ? vides + 1 : 0;
         if (sh == 0 || sh != ss || sh != sy) return;                                  // a cheval sur 2 images
+        hdmi = false;
+        double luma = 0; for (int i = 0; i < 128; i++) luma += (2.0 * i + 1) * localY[i];
+        classe(sh, localHue, localSat, luma / sh, t, sink);
+    }
+    /** Le nombre de pixels d'une mesure dit de quelle zone elle vient. */
+    private void classe(int sh, int[] hue, int[] sat, double luma, double t, ZoneSink sink) {
         if (totals.size() >= 60) totals.removeFirst();
         totals.addLast(sh);
         List<Integer> top = topN(zones);
         int zone = top.indexOf(sh);
-        if (top.size() == zones && zone >= 0) {
-            double luma = 0; for (int i = 0; i < 128; i++) luma += (2.0 * i + 1) * localY[i]; luma /= sh;
-            sink.color(zone, histColor(localHue, localSat, luma), t);
-        }
+        if (top.size() == zones && zone >= 0) sink.color(zone, histColor(hue, sat, luma), t);
     }
     private int[] fillLen = new int[3];
     private List<Integer> topN(int n) {
@@ -338,7 +355,7 @@ public class HueEngine {
     public synchronized double[][] rendu(double[] x, double dt, long nano) {
         if (surImage(nano) && vue.length == x.length) return renduImage(dt, nano);
         int n = zones; taille(n);
-        double h = Math.max(0, Math.min(0.1, (nano - recu) / 1e9));
+        double h = Math.max(0, Math.min(0.1, (nano - recu) / 1e9)) + (hdmi ? 0.03 : 0), tau = hdmi ? this.tau * 0.4 : this.tau;    // rejoue sur de vraies couleurs : retard 100 -> 67 ms
         double[][] z = new double[n][], out = new double[x.length][3];
         for (int i = 0; i < n; i++) z[i] = boost(borne(pos[i][0] + vit[i][0] * h), borne(pos[i][1] + vit[i][1] * h), borne(pos[i][2] + vit[i][2] * h));
         double vif = 1 - Math.exp(-dt * 4 / tau), doux = 1 - Math.exp(-dt / tau);           // meme fondu que renduImage
@@ -483,6 +500,15 @@ public class HueEngine {
         for (String ln : all) f.feed(ln, (z, rgb, t) -> got[0] = rgb);
         assert got[0] != null : "aucune couleur";   // teinte bin 1 = rouge-orange : R >= V >= B
         assert got[0][0] >= got[0][1] && got[0][1] >= got[0][2] : Arrays.toString(got[0]);
+        // entree HDMI : journal vide -> Compteur, dont les lignes donnent les memes couleurs
+        HueEngine hd = new HueEngine(); hd.zones = 2; int[][] zc = new int[2][];
+        for (int i = 0; i < 60; i++) { assert !hd.journalVide(); for (String ln : all) hd.feed(ln.replace("500", "0"), (z, rgb, t) -> { assert false; }); }
+        assert hd.journalVide();
+        String t24 = " 0".repeat(23), s31 = " 0".repeat(31);
+        for (int i = 0; i < 4; i++) hd.feed("C " + i + (i % 2 == 0 ? " 40 0 900" + t24 + s31 + " 900" : " 80 700 0" + t24 + " 700" + s31), (z, rgb, t) -> zc[z] = rgb);
+        assert hd.hdmi && !hd.journalVide() && zc[0][0] > zc[0][2] && zc[1][0] == 80 && zc[1][2] == 80 : Arrays.deepToString(zc);
+        for (String ln : all) hd.feed(ln, (z, rgb, t) -> {}); assert !hd.hdmi;                      // retour a une app de la TV : reglages d'origine
+        hd.feed("C 5 40 1 2", (z, rgb, t) -> { assert false; }); hd.feed("C 5 x" + " 1".repeat(57), (z, rgb, t) -> { assert false; });
         System.out.println("auto-test OK : gris=" + Arrays.toString(c) + " sombre=" + Arrays.toString(sombre) + " zone=" + Arrays.toString(got[0]) + " coupe=" + coupe + " ms");
     }
 }
