@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English: the language of every TV that is not in French. To add a language, translate this file into res/values-<code>/. -->
+<resources>
+    <string name="app" translatable="false">LumaSync TV</string>
+    <string name="notification">Sync is on</string>
+
+    <!-- bar and menus -->
+    <string name="style">Style</string>
+    <string name="brightness">Brightness</string>
+    <string name="percent">%d%%</string>
+    <string name="area">Area</string>
+    <string name="settings">Settings</string>
+    <string name="start_sync">Start sync</string>
+    <string name="stop_sync">Stop sync</string>
+    <string name="selected">%s, selected</string>
+    <string-array name="styles">
+        <item>Standard</item>
+        <item>Natural</item>
+        <item>Sports</item>
+        <item>Vivid</item>
+        <item>Game</item>
+        <item>Comfort</item>
+        <item>Relax</item>
+    </string-array>
+    <!-- two lines at most in the Style menu -->
+    <string-array name="style_hints">
+        <item>Very bright, natural colors.</item>
+        <item>Like Standard, subtler in the dark.</item>
+        <item>More vivid, colors true to the picture.</item>
+        <item>The strongest colors, very bright.</item>
+        <item>The fastest. Dark when the picture is dark.</item>
+        <item>Softened colors, slow changes.</item>
+        <item>Soft, almost constant light, very slow.</item>
+    </string-array>
+    <string name="choose_one">Choose one</string>
+    <string name="no_area">No area</string>
+    <string name="create_area">Create an entertainment area in the Hue app on your phone.</string>
+    <string name="no_light">No lights</string>
+    <plurals name="lights">
+        <item quantity="one">%d light</item>
+        <item quantity="other">%d lights</item>
+    </plurals>
+
+    <!-- settings -->
+    <string name="auto_start">Start automatically</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="language">Language</string>
+    <string name="tv_language">Same as TV</string>
+    <string name="change_hue_bridge">Change Hue Bridge</string>
+    <string name="sync">Sync</string>
+    <string name="running">On</string>
+    <string name="off">Off</string>
+    <string name="connecting">Connecting…</string>
+    <string name="waiting">Waiting</string>
+    <string name="hue_bridge">Hue Bridge</string>
+    <string name="connected">Connected</string>
+    <string name="unreachable">Unreachable</string>
+    <string name="searching">Searching…</string>
+    <string name="drm_content">DRM content</string>
+    <string name="supported">Supported</string>
+    <string name="not_supported">Not supported</string>
+    <string name="root_required">Root required</string>
+
+    <!-- messages at the top -->
+    <string name="no_root">Root not enabled</string>
+    <string name="no_root_detail">Only protected content (DRM), such as Netflix or Disney+, isn’t supported.</string>
+    <string name="no_access">No access to the picture</string>
+    <string name="no_access_detail">Allow USB debugging on this TV to sync everything except protected content (DRM).</string>
+    <string name="incompatible">This TV isn’t supported</string>
+    <string name="incompatible_detail">LumaSync can’t read its picture.</string>
+    <string name="sync_off">Sync is off</string>
+    <string name="sync_off_detail">Press the power button to bring your lights back.</string>
+    <string name="reaching">Connecting to your lights</string>
+    <string name="reaching_detail">Just a moment, LumaSync is reaching the Hue Bridge.</string>
+    <string name="bridge_unreachable">Hue Bridge unreachable</string>
+    <string name="bridge_unreachable_detail">Make sure it’s on and connected to the same router as this TV.</string>
+    <string name="access_removed">Access removed</string>
+    <string name="access_removed_detail">The bridge no longer knows LumaSync. Settings, then Change Hue Bridge.</string>
+    <string name="area_deleted">Area not found</string>
+    <string name="area_deleted_detail">It no longer exists in the Hue app. Choose another one at the bottom of the screen.</string>
+    <string name="lights_in_use">Lights already in use</string>
+    <string name="lights_in_use_detail">A Hue Sync Box or another app is controlling them. LumaSync will take over as soon as it stops.</string>
+
+    <!-- welcome: pair the bridge -->
+    <string name="welcome_detail">Your picture, extended into your lights.</string>
+    <string name="not_connected">Not connected yet</string>
+    <string name="connect">Connect</string>
+    <string name="change_bridge">Change bridge</string>
+    <string name="change_bridge_detail">Your current bridge stays saved in the meantime.</string>
+    <string name="search">Search</string>
+    <string name="searching_bridge">Looking for the bridge</string>
+    <string name="searching_bridge_detail">It must be on and connected to the same router as this TV.</string>
+    <string name="search_in_progress">Searching…</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_bridge">No bridge found</string>
+    <string name="check_bridge">Make sure it’s on and connected to the same router as this TV, then try again.</string>
+    <string name="not_found">Not found</string>
+    <string name="try_again">Try again</string>
+    <string name="enter_address">Enter address</string>
+    <string name="bridge_address">Bridge address</string>
+    <string name="bridge_address_detail">You’ll find it in the Hue app, in the bridge settings.</string>
+    <string name="incomplete_address">Incomplete address: it should look like 10.0.0.20.</string>
+    <string name="press_button">Press the button\non the bridge</string>
+    <string name="press_button_detail">It’s the large round button in the center of the bridge.</string>
+    <string name="waiting_button">Found, waiting for the button</string>
+    <string name="time_up">Time’s up</string>
+    <string name="time_up_detail">Choose Try again, then press the large round button on the bridge: you have one minute.</string>
+    <string name="bridge_silent">The bridge isn’t responding</string>
+    <string name="area_missing">You need an area</string>
+    <string name="area_missing_detail">In the Hue app on your phone, create an entertainment area with your lights, then try again.</string>
+    <string name="lights_ready">Your lights are ready</string>
+    <string name="lights_ready_detail">Start a movie, a game or some music:\nyour lights will follow the picture.</string>
+    <string name="get_started">Get started</string>
+</resources>

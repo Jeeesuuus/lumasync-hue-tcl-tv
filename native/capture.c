@@ -1,9 +1,9 @@
-#include "bords.h"
-/* Lit les images 128x72 que la capture materielle MediaTek depose 60 fois par seconde dans un tampon partage,
- * et ecrit une ligne hexa "RRGGBB..." par image (une couleur par lampe).
- * Usage : capture <rectangles, 8 chiffres hexa x0y0x1y1 par lampe, en 1/255 de l'image> /vendor/bin/CaptureCmd.bin <options...> 3>/dev/null
- * S'arrete (et l'outil de capture avec lui) des que stdin se ferme. Aucune bibliotheque : voir elf.py. */
-enum { LAMPES = 20, TRAME = W * H * 4, TAILLE = 3 * TRAME };
+#include "edges.h"
+/* Without root: reads the 128x72 pictures that the MediaTek capture service puts in two buffers of ours, and writes one line per picture like pixel.c:
+ * "P microseconds RRRRGGGGBBBB..." for the screen, "A ..." for the video before it is processed, "X" if it is protected.
+ * Usage: capture <rectangles, 8 hex digits x0y0x1y1 per light, in 1/255 of the picture> /dev/dma_heap/mtk_dip_capture_uncached /system/bin/app_process / app.lumasync.tv.Capture 3>/dev/null
+ * Stops (and Capture.java with it) as soon as stdin closes. No library: see elf.py. */
+enum { LIGHTS = 20, FRAME = W * H * 4 };
 
 INL long sys(long n, long a, long b, long c, long d, long e, long f) {
     register long r7 __asm__("r7") = n; register long r0 __asm__("r0") = a; register long r1 __asm__("r1") = b;
@@ -11,82 +11,65 @@ INL long sys(long n, long a, long b, long c, long d, long e, long f) {
     __asm__ volatile("svc 0" : "+r"(r0) : "r"(r7), "r"(r1), "r"(r2), "r"(r3), "r"(r4), "r"(r5) : "memory");
     return r0;
 }
-/* L'outil doit finir par SIGINT : tue net, il garde un des 3 circuits de capture de la TV jusqu'au redemarrage. */
-INL __attribute__((noreturn)) void quitter(int code, int fils) {
-    if (fils > 0) {
-        sys(37, fils, 2, 0, 0, 0, 0);
-        for (int i = 0; i < 150 && !sys(114, fils, 0, 1, 0, 0, 0); i++) sys(168, 0, 0, 20, 0, 0, 0);
-        sys(37, fils, 9, 0, 0, 0, 0);                       /* sans effet s'il est deja sorti */
+INL __attribute__((noreturn)) void quit(int code) { sys(1, code, 0, 0, 0, 0, 0); __builtin_unreachable(); }
+
+/* Both buffers are ours, and Capture.java tells us as soon as a picture is written there. One fills up while we read the other. */
+INL __attribute__((noreturn)) void direct(char **argv, char **envp, const u8 *rect, int areas) {
+    const volatile u32 *picture[2]; int command[2], signal[2], heap = sys(5, (long)argv[2], 02000000, 0, 0, 0, 0);
+    if (heap < 0 || sys(42, (long)command, 0, 0, 0, 0, 0) || sys(42, (long)signal, 0, 0, 0, 0, 0)) quit(4);
+    for (int i = 0; i < 2; i++) {
+        struct { u32 size, size2, fd, options, heap_flags, pad; } d; d.size = FRAME; d.options = 2; d.size2 = d.fd = d.heap_flags = d.pad = 0;      /* DMA_HEAP_IOCTL_ALLOC */
+        if (sys(54, heap, 0xc0184800, (long)&d, 0, 0, 0) < 0) quit(4);
+        long p = sys(192, 0, FRAME, 1, 1, d.fd, 0); if ((unsigned long)p >= 0xfffff000ul) quit(4);
+        picture[i] = (const volatile u32 *)p; if (sys(63, d.fd, 10 + i, 0, 0, 0, 0) < 0) quit(4);
     }
-    sys(1, code, 0, 0, 0, 0, 0); __builtin_unreachable();
+    int child = sys(2, 0, 0, 0, 0, 0, 0);
+    if (child == 0) {
+        sys(63, command[0], 0, 0, 0, 0, 0); sys(63, signal[1], 1, 0, 0, 0, 0); sys(63, 3, 2, 0, 0, 0, 0);
+        sys(6, command[1], 0, 0, 0, 0, 0); sys(6, signal[0], 0, 0, 0, 0, 0);          /* otherwise it would never see us end */
+        sys(11, (long)argv[3], (long)(argv + 3), (long)envp, 0, 0, 0); quit(3);
+    }
+    if (child < 0) quit(3);
+    sys(6, command[0], 0, 0, 0, 0, 0); sys(6, signal[1], 0, 0, 0, 0, 0);
+    struct bar bars_v[2], bars_h[2]; for (int i = 0; i < 2; i++) { bars_v[i].here = bars_h[i].here = bars_v[i].seen = bars_h[i].seen = 0; bars_v[i].least = BAR_V; bars_h[i].least = BAR_H; }
+    for (;;) {
+        struct { int fd; short ev, rev; } p[2]; p[0].fd = 0; p[1].fd = signal[0]; p[0].ev = p[1].ev = 1; p[0].rev = p[1].rev = 0; u8 c = 0;
+        sys(168, (long)p, 2, -1, 0, 0, 0);
+        int over = p[0].rev && sys(3, 0, (long)&c, 1, 0, 0, 0) <= 0;
+        if (!over && !p[1].rev) continue;
+        char line[LIGHTS * 12 + 16]; int o = 0; line[o++] = 'X';
+        if (!over && sys(3, signal[0], (long)&c, 1, 0, 0, 0) <= 0) over = 1;
+        if (!over && c < 4) {                               /* bit 0: buffer; bit 1: early */
+            const volatile u32 *t = picture[c & 1]; int e = c >> 1; u32 h[2];
+            sys(263, 1, (long)h, 0, 0, 0, 0); h[1] /= 1000; line[0] = e ? 'A' : 'P'; line[1] = line[14] = ' '; o = 15;
+            for (int i = 13; i > 1; i--) { u32 *q = i > 7 ? h + 1 : h; line[i] = '0' + *q % 10; *q /= 10; }
+            follow(&bars_v[e], bar_at(t, 0), BAR_V); follow(&bars_h[e], bar_at(t, 1), BAR_H);
+            for (int z = 0; z < areas; z++) {
+                u32 m[3]; area_mean(t, rect + 4 * z, bars_h[e].here, bars_v[e].here, m);
+                for (int k = 2; k >= 0; k--) for (int d = 12; d >= 0; d -= 4) { u32 q = m[k] >> d & 15; line[o++] = q < 10 ? '0' + q : 'a' + q - 10; }      /* the service gives blue, green, red */
+            }
+        }
+        line[o++] = '\n';
+        if (over || sys(4, 1, (long)line, o, 0, 0, 0) != o) {
+            int state = 0, exited = 0; sys(6, command[1], 0, 0, 0, 0, 0);             /* its stdin closes: it gives its sessions back and exits. No SIGKILL before 3 s: they would be lost until a reboot */
+            for (int i = 0; i < 150 && !(exited = sys(114, child, (long)&state, 1, 0, 0, 0)); i++) sys(168, 0, 0, 20, 0, 0, 0);
+            if (!exited) sys(37, child, 9, 0, 0, 0, 0);
+            sys(1, state & 127 ? 128 + (state & 127) : state >> 8 & 255, 0, 0, 0, 0, 0);     /* 128 + signal, like a shell */
+        }
+    }
 }
-/* attend ms millisecondes ; vrai si stdin est ferme */
-INL int pause_ms(int ms) {
-    struct { int fd; short ev, rev; } p; p.fd = 0; p.ev = 1; p.rev = 0; char c;
-    return sys(168, (long)&p, 1, ms, 0, 0, 0) > 0 && sys(3, 0, (long)&c, 1, 0, 0, 0) <= 0;
-}
-/* echantillon epars : change des que la trame est reecrite */
-INL u32 empreinte(const volatile u32 *t) { u32 h = 0; for (int i = 37; i < W * H; i += 61) h = h * 31 + t[i]; return h; }
 
-/* en tete du code : point d'entree */
-__attribute__((naked, used)) void _start(void) { __asm__("mov r0, sp\n bic sp, sp, #7\n b principal"); }
+/* at the head of the code: entry point */
+__attribute__((naked, used)) void _start(void) { __asm__("mov r0, sp\n bic sp, sp, #7\n b start_c"); }
 
-__attribute__((used, noreturn)) static void principal(long *pile) {
-    int argc = pile[0]; char **argv = (char **)(pile + 1), **envp = argv + argc + 1;
-    if (argc < 3) quitter(2, 0);
-    u8 rect[LAMPES * 4]; int n4 = 0;
-    for (const char *c = argv[1]; c[0] && c[1] && n4 < LAMPES * 4; c += 2) {
+__attribute__((used, noreturn)) static void start_c(long *stack) {
+    int argc = stack[0]; char **argv = (char **)(stack + 1), **envp = argv + argc + 1;
+    if (argc < 4) quit(2);
+    u8 rect[LIGHTS * 4]; int n4 = 0;
+    for (const char *c = argv[1]; c[0] && c[1] && n4 < LIGHTS * 4; c += 2) {
         int a = c[0] <= '9' ? c[0] - '0' : c[0] - 'a' + 10, b = c[1] <= '9' ? c[1] - '0' : c[1] - 'a' + 10;
         rect[n4++] = a << 4 | b;
     }
-    if (n4 < 4) quitter(2, 0);
-
-    int fils = sys(2, 0, 0, 0, 0, 0, 0);
-    if (fils == 0) {
-        sys(172, 1, 2, 0, 0, 0, 0);                         /* PR_SET_PDEATHSIG = SIGINT : ni orphelin, ni circuit bloque */
-        sys(63, 3, 0, 0, 0, 0, 0);                          /* l'outil passe son stdin au service de capture : SELinux refuse le tube de l'app, et le tampon n'est jamais rempli */
-        sys(63, 3, 1, 0, 0, 0, 0); sys(63, 3, 2, 0, 0, 0, 0);
-        sys(11, (long)argv[2], (long)(argv + 2), (long)envp, 0, 0, 0); quitter(3, 0);
-    }
-    if (fils < 0) quitter(3, 0);
-
-    /* recupere le tampon partage de l'outil : seul descripteur de cette taille */
-    int pidfd = sys(434, fils, 0, 0, 0, 0, 0); long base = -1;
-    for (int essai = 0; essai < 100 && base == -1; essai++) {
-        if (pause_ms(20)) quitter(0, fils);
-        for (int n = 3; n < 40 && base == -1; n++) {
-            int fd = sys(438, pidfd, n, 0, 0, 0, 0); if (fd < 0) continue;
-            if (sys(19, fd, 0, 2, 0, 0, 0) == TAILLE) {
-                long p = sys(192, 0, TAILLE, 1, 1, fd, 0);
-                if ((unsigned long)p < 0xfffff000ul) base = p;
-            }
-            sys(6, fd, 0, 0, 0, 0, 0);
-        }
-    }
-    if (base == -1) quitter(4, fils);
-
-    u32 vu[3]; vu[0] = vu[1] = vu[2] = 0;
-    int dernier = 0, muet = 0;
-    struct barre bv, bh; bv.ici = bh.ici = bv.vues = bh.vues = 0; bv.mini = BARRE_V; bh.mini = BARRE_H;
-    for (;;) {
-        if (pause_ms(4)) quitter(0, fils);
-        int neuf = -1;
-        for (int k = 1; k <= 3; k++) {                      /* ordre de l'anneau : le dernier change est le plus recent */
-            int i = dernier + k; if (i > 2) i -= 3;
-            u32 h = empreinte((const volatile u32 *)(base + i * TRAME));
-            if (h != vu[i]) { vu[i] = h; neuf = i; }
-        }
-        if (neuf >= 0) { dernier = neuf; if (pause_ms(2)) quitter(0, fils); }   /* laisse finir l'ecriture */
-        else if (++muet % 12) continue;                     /* image fixe : un rappel toutes les ~50 ms */
-        if (neuf >= 0) muet = 0; else if (muet > 2400) quitter(0, fils);      /* figee 10 s : capture peut-etre morte, l'app relance */
-        const volatile u32 *t = (const volatile u32 *)(base + dernier * TRAME);
-        if (neuf >= 0) { suivre(&bv, bande(t, 0), BARRE_V); suivre(&bh, bande(t, 1), BARRE_H); }
-        char ligne[LAMPES * 6 + 1]; int o = 0;
-        for (int z = 0; z < n4 / 4; z++) {
-            u32 c = couleur(t, rect + 4 * z, bh.ici, bv.ici);
-            for (int d = 20; d >= 0; d -= 4) { u32 q = c >> d & 15; ligne[o++] = q < 10 ? '0' + q : 'a' + q - 10; }
-        }
-        ligne[o++] = '\n';
-        if (sys(4, 1, (long)ligne, o, 0, 0, 0) != o) quitter(0, fils);
-    }
+    if (n4 < 4) quit(2);
+    direct(argv, envp, rect, n4 / 4);
 }

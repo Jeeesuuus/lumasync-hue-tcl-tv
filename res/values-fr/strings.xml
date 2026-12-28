@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification">Synchronisation active</string>
+
+    <!-- bar and menus -->
+    <string name="style">Style</string>
+    <string name="brightness">Luminosité</string>
+    <string name="percent">%d %%</string>
+    <string name="area">Espace</string>
+    <string name="settings">Réglages</string>
+    <string name="start_sync">Démarrer la synchronisation</string>
+    <string name="stop_sync">Arrêter la synchronisation</string>
+    <string name="selected">%s, activé</string>
+    <string-array name="styles">
+        <item>Standard</item>
+        <item>Naturel</item>
+        <item>Sports</item>
+        <item>Vif</item>
+        <item>Jeu</item>
+        <item>Confort</item>
+        <item>Détente</item>
+    </string-array>
+    <string-array name="style_hints">
+        <item>Très lumineux, couleurs naturelles.</item>
+        <item>Comme Standard, plus discret dans le noir.</item>
+        <item>Plus vif, couleurs fidèles à l’image.</item>
+        <item>Les couleurs les plus fortes, très lumineux.</item>
+        <item>Le plus rapide. Sombre quand l’image est sombre.</item>
+        <item>Couleurs adoucies, changements lents.</item>
+        <item>Lumière douce presque constante, très lente.</item>
+    </string-array>
+    <string name="choose_one">À choisir</string>
+    <string name="no_area">Aucun espace</string>
+    <string name="create_area">Créez un espace de divertissement dans l’app Hue de votre téléphone.</string>
+    <string name="no_light">Aucune lampe</string>
+    <plurals name="lights">
+        <item quantity="one">%d lampe</item>
+        <item quantity="other">%d lampes</item>
+    </plurals>
+
+    <!-- settings -->
+    <string name="auto_start">Démarrage automatique</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="language">Langue</string>
+    <string name="tv_language">Comme la télé</string>
+    <string name="change_hue_bridge">Changer de pont Hue</string>
+    <string name="sync">Synchronisation</string>
+    <string name="running">En marche</string>
+    <string name="off">Coupée</string>
+    <string name="connecting">Connexion…</string>
+    <string name="waiting">En attente</string>
+    <string name="hue_bridge">Pont Hue</string>
+    <string name="connected">Connecté</string>
+    <string name="unreachable">Injoignable</string>
+    <string name="searching">Recherche…</string>
+    <string name="drm_content">Contenu DRM</string>
+    <string name="supported">Pris en charge</string>
+    <string name="not_supported">Non pris en charge</string>
+    <string name="root_required">Root requis</string>
+
+    <!-- messages at the top -->
+    <string name="no_root">Root non activé</string>
+    <string name="no_root_detail">Seul le contenu protégé (DRM), comme Netflix ou Disney+, n’est pas pris en charge.</string>
+    <string name="no_access">Accès à l’image non autorisé</string>
+    <string name="no_access_detail">Autorisez le débogage USB de la télé pour tout synchroniser, sauf le contenu protégé (DRM).</string>
+    <string name="incompatible">Télé non compatible</string>
+    <string name="incompatible_detail">LumaSync n’arrive pas à lire son image.</string>
+    <string name="sync_off">Synchronisation coupée</string>
+    <string name="sync_off_detail">Appuyez sur le bouton marche pour relancer vos lampes.</string>
+    <string name="reaching">Connexion à vos lampes</string>
+    <string name="reaching_detail">Encore un instant, LumaSync rejoint le pont Hue.</string>
+    <string name="bridge_unreachable">Pont Hue injoignable</string>
+    <string name="bridge_unreachable_detail">Vérifiez qu’il est allumé et relié à la même box que cette télé.</string>
+    <string name="access_removed">Accès retiré</string>
+    <string name="access_removed_detail">Le pont ne reconnaît plus LumaSync. Réglages, puis Changer de pont Hue.</string>
+    <string name="area_deleted">Espace introuvable</string>
+    <string name="area_deleted_detail">Il n’existe plus dans l’app Hue. Choisissez-en un autre en bas de l’écran.</string>
+    <string name="lights_in_use">Lampes déjà utilisées</string>
+    <string name="lights_in_use_detail">Un boîtier Hue ou une autre app les pilote. LumaSync reprendra la main dès qu’il s’arrêtera.</string>
+
+    <!-- welcome: pair the bridge -->
+    <string name="welcome_detail">Votre image, prolongée dans vos lampes.</string>
+    <string name="not_connected">Pas encore connecté</string>
+    <string name="connect">Connecter</string>
+    <string name="change_bridge">Changer de pont</string>
+    <string name="change_bridge_detail">Votre pont actuel reste enregistré en attendant.</string>
+    <string name="search">Chercher</string>
+    <string name="searching_bridge">Recherche du pont</string>
+    <string name="searching_bridge_detail">Il doit être allumé et relié à la même box que cette télé.</string>
+    <string name="search_in_progress">Recherche en cours…</string>
+    <string name="cancel">Annuler</string>
+    <string name="no_bridge">Aucun pont trouvé</string>
+    <string name="check_bridge">Vérifiez qu’il est allumé et relié à la même box que cette télé, puis réessayez.</string>
+    <string name="not_found">Introuvable</string>
+    <string name="try_again">Réessayer</string>
+    <string name="enter_address">Saisir l’adresse</string>
+    <string name="bridge_address">Adresse du pont</string>
+    <string name="bridge_address_detail">Vous la trouverez dans l’app Hue, dans les réglages du pont.</string>
+    <string name="incomplete_address">Adresse incomplète : elle ressemble à 10.0.0.20.</string>
+    <string name="press_button">Appuyez sur le\nbouton du pont</string>
+    <string name="press_button_detail">C’est le gros bouton rond, au centre du boîtier.</string>
+    <string name="waiting_button">Trouvé, en attente du bouton</string>
+    <string name="time_up">Le temps est écoulé</string>
+    <string name="time_up_detail">Choisissez Réessayer, puis appuyez sur le gros bouton rond du pont : vous avez une minute.</string>
+    <string name="bridge_silent">Le pont ne répond pas</string>
+    <string name="area_missing">Il manque un espace</string>
+    <string name="area_missing_detail">Dans l’app Hue de votre téléphone, créez un espace de divertissement avec vos lampes, puis réessayez.</string>
+    <string name="lights_ready">Vos lampes sont prêtes</string>
+    <string name="lights_ready_detail">Lancez un film, un jeu ou de la musique :\nelles suivront l’image.</string>
+    <string name="get_started">Commencer</string>
+</resources>

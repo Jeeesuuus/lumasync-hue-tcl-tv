@@ -6,15 +6,15 @@
   <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
-  <img alt="Root required" src="https://img.shields.io/badge/root-required-critical">
+  <img alt="Root recommended" src="https://img.shields.io/badge/root-recommended-important">
   <img alt="Tested on TCL 55C745" src="https://img.shields.io/badge/tested%20on-TCL%2055C745-informational">
   <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange">
 </p>
 
 <p align="center">
-  <b>Ambient light sync for Philips Hue, running entirely on a rooted TCL Android TV.</b><br>
-  Made for DRM-protected streaming too: Netflix, Prime Video, Disney+, Apple TV, HBO Max and more.<br>
-  Also follows HDMI devices such as consoles, players and TV boxes, with HDCP left on.
+  <b>Ambient light sync for Philips Hue, running entirely on a TCL Android TV.</b><br>
+  With root, it also follows DRM-protected streaming (Netflix, Disney+, HBO Max and more)<br>
+  and HDMI devices such as consoles, players and TV boxes, with HDCP left on.
 </p>
 
 <p align="center">
@@ -38,22 +38,23 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 </p>
 
 > [!WARNING]
-> **You need a rooted TCL TV.** So far, LumaSync TV has been tested on **one model only: the TCL 55C745**. Read [Compatibility](#compatibility) before you start.
+> So far, LumaSync TV has been tested on **one TV only: the TCL 55C745**. Root is needed for protected video and for the best timing. Read [Compatibility](#compatibility) before you start.
 
 ## Features
 
-- **Works with DRM-protected content.** Protected video usually shows up as a black screen in capture-based tools. LumaSync TV switches to the TV's own color statistics, so your lights keep following the movie. This does not depend on the app, so it covers Netflix, Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll and others. See [Compatibility](#compatibility).
-- **Works with HDMI devices, HDCP included.** Your lights follow what is plugged into the TV: game console, Blu-ray player, TV box or computer. The app reads the TV's own color statistics, so it does not depend on the device. See [Compatibility](#compatibility) for what has been tested.
+- **Lights in time with the picture.** The app reads the video before the TV has finished processing it, and sends each color a little early to make up for the delay of the lights. On the test TV, the lights change within a few hundredths of a second of the screen.
+- **Works with DRM-protected content (root).** Protected video usually shows up as a black screen in capture-based tools. LumaSync TV reads colors at the edge of the final picture instead, so your lights keep following the movie, whatever the app.
+- **Works with HDMI devices, HDCP included (root).** Your lights follow what is plugged into the TV: game console, Blu-ray player, TV box or computer.
 - **Edge-accurate colors.** Each light follows the edge of the picture closest to it, using the positions you set in the Hue app.
-- **Low latency.** In the TV's own apps, the picture is read about 70 ms before it reaches the panel, which offsets the color fade. Protected video and HDMI do not have this early read.
-- **Smooth fades.** Scene cuts blend quickly instead of snapping.
-- **Black bar detection.** Widescreen movies keep their colors.
+- **Every common format.** 15 to 60 images per second, and 120 in 1080p, from 144p to 4K, standard and HDR, with black bars at the top, on the sides or all around. See [Tested formats](#tested-formats).
+- **Really dark when the picture is dark.** On a black screen, the lights go out.
 - **Pairing on the TV.** The app finds your Hue Bridge. Press its button, choose an entertainment area, and you are done.
-- **Remote-friendly interface.** One bar for everything: four intensity levels, brightness, film and game modes, and your entertainment areas.
+- **Lights off with the TV.** Turn the TV off and the lights in your entertainment area go off too. They come back with the picture.
+- **Remote-friendly interface.** One bar for everything: seven styles, brightness, and your entertainment areas.
 - **Small and self-contained.** Plain Java and a little C. No Gradle, no NDK, no cloud and no telemetry.
 
 > [!NOTE]
-> The app interface, build messages and code comments are currently in French. Translations are welcome.
+> The app follows the language of the TV (French, or English everywhere else), or the one you choose in its settings.
 
 ## Screenshots
 
@@ -61,7 +62,7 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 |---|---|
 | <img src="docs/app-welcome.jpg" alt="First start: a black and white landscape and a Connect button"> | <img src="docs/app-pairing.jpg" alt="Waiting for the bridge button: the light around the screen shows the time left"> |
 | **Ready** | **Settings** |
-| <img src="docs/app-ready.jpg" alt="Bridge connected: the landscape turns to color and the lights are ready"> | <img src="docs/app-menu.jpg" alt="Intensity menu open above the settings bar"> |
+| <img src="docs/app-ready.jpg" alt="Bridge connected: the landscape turns to color and the lights are ready"> | <img src="docs/app-menu.jpg" alt="Style menu open above the settings bar"> |
 
 Bridge and room names are examples.
 
@@ -73,20 +74,29 @@ Bridge and room names are examples.
 | Other TCL models | – | – | ❔ Not tested |
 | Other brands | – | – | ❔ Not tested, unlikely to work as is |
 
-| Source | Status |
-|---|---|
-| YouTube, HDR and standard | ✅ Works |
-| Netflix, Prime Video, Disney+, Apple TV, HBO Max, Paramount+, Canal+, Crunchyroll (DRM-protected) | ✅ Supported, with less detail than YouTube |
-| HDMI devices, HDCP included | ✅ Supported, with less detail than YouTube. Tested with a PlayStation 5 in 4K 60 Hz HDR, HDCP 2.2 on |
-| HDMI at 120 Hz or with VRR | ❔ Not tested |
+| Source | With root | Without root |
+|---|---|---|
+| YouTube, Twitch, Molotov and other unprotected video, standard and HDR | ✅ Works | ✅ Works, lights a little later |
+| Netflix, Disney+, HBO Max, Prime Video, Apple TV, Canal+, Paramount+ (DRM-protected) | ✅ Works | ❌ Lights stay off |
+| Crunchyroll and other protected apps | ❔ Should work the same way, not tried | ❌ Lights stay off |
+| HDMI devices, HDCP included | ✅ Works. Tested with a PlayStation 5 in 4K 60 Hz HDR, HDCP 2.2 on | ❔ Not tested |
+| HDMI at 120 Hz or with VRR | ❔ Not tested | ❔ Not tested |
 
-LumaSync TV relies on two MediaTek components. To check that your TV has them:
+LumaSync TV relies on two parts found in MediaTek TVs: the pixel monitor of the display driver (with root) and the capture service (without root). It only asks them for colors, and changes none of the TV's settings. The quickest check is to install the app, start a video and look at the [logs](#troubleshooting).
 
-```sh
-adb shell "su -c 'ls /vendor/bin/CaptureCmd.bin /sys/devices/platform/mtk-tvpqu/mtk_dbg_alg/alg_debug'"
-```
+Colors were calibrated on the 55C745. On another panel, they may look slightly more or less vivid.
 
-If either file is missing, LumaSync TV will not work fully on your TV.
+### Tested formats
+
+About 110 generated test videos were played on the 55C745, and the lights compared with the picture:
+
+- **Rate:** 15, 24, 25, 30, 48, 50 and 60 images per second, and 120 in 1080p
+- **Size:** 144p to 4K (2160p)
+- **Codec:** H.264, HEVC, VP9, AV1, MPEG-2, VP8, MPEG-4
+- **Range:** SDR, HDR10, HLG, BT.2020
+- **Shape:** 16:9, 1.85, 2:1, 2.35 to 2.76, 21:9, 32:9, 4:3, 14:9, square, vertical, black bars on four sides, bars that change during the movie
+
+In a few cases the early read is not available, and the lights follow the screen itself, 10 to 20 ms behind it: 15 images per second, interlaced 480i and 576i, and anything smaller than 480p. Interlaced 1080i keeps the early read.
 
 ### Rooting the TV
 
@@ -98,36 +108,37 @@ This repository does not include a root method. LumaSync TV was tested with the 
 That project officially targets the TCL C855 on firmware `V643`. The 55C745 used here runs the same firmware version. Read its instructions and warnings first.
 
 > [!CAUTION]
-> Rooting can crash or damage your TV and may void its warranty. This root is temporary: it is lost at every reboot, and sync stops until you root the TV again.
+> Rooting can crash or damage your TV and may void its warranty. This root is temporary: it is lost at every reboot. Until you root the TV again, LumaSync TV works as it does [without root](#compatibility).
 
 ## Getting started
 
 ### Requirements
 
-- A compatible rooted TV, reachable with `adb`
+- A compatible TV, reachable with `adb`: rooted, or with USB debugging left on
 - A Philips Hue Bridge that supports entertainment areas, on the same network as the TV
 - An **entertainment area** created in the Hue app, with your lights placed where they really are
 
 ### 1. Install
 
-Download `LumaSyncTV-v0.1.1.apk` from the [latest release](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest), then install it from your computer:
+Download the APK from the [latest release](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest), then install it from your computer:
 
 ```sh
 adb connect TV_IP:5555
-adb install --user current LumaSyncTV-v0.1.1.apk
+adb install --user current LumaSyncTV-v0.2.0.apk
 ```
 
-### 2. Grant root access
+### 2. Give access to the picture
 
-Open **LumaSync TV** on the TV, then allow it in your root manager.
+- **With root:** open **LumaSync TV** on the TV, then allow it in your root manager.
+- **Without root:** leave USB debugging on. The first time, the TV asks whether to allow debugging: this request comes from LumaSync TV itself, which connects to the TV it runs on. Accept it, and tick the box to always allow.
 
 ### 3. Pair with your bridge
 
-1. Choose **Connecter**. If you have several bridges, pick yours in the list.
+1. Choose **Connect**. If you have several bridges, pick yours in the list.
 2. Press the round button on the bridge within a minute. The light around the screen shows the time left.
-3. Check the entertainment area shown in the bar, change it if needed, then choose **Commencer**.
+3. Check the entertainment area shown in the bar, change it if needed, then choose **Get started**.
 
-Sync starts right away, and starts again each time you open the app. You can turn that off in the options, at the right end of the bar.
+Sync starts right away, and starts again each time you open the app. You can turn that off in the settings, at the right end of the bar.
 
 > [!NOTE]
 > The keys to your bridge stay in the app's private storage on the TV. They are not in the APK and are never sent anywhere else.
@@ -150,23 +161,18 @@ Your build is signed with your own key. If the release version is already instal
 ```mermaid
 flowchart TB
     V[Video] --> P[TV picture processing] --> S[Panel]
-    V -. "early read, about 70 ms ahead" .-> E
+    V -. "early read, about 0.1 to 0.2 s ahead" .-> E
     S -. "screen read, true colors" .-> E
-    P -. "zone statistics, protected video and HDMI" .-> E
     E[Color engine] -->|"DTLS, 60 packets/s"| B[Hue Bridge] --> L((Lights))
 ```
 
-1. **Two reads of the same picture.** The early read tells the engine when a color changes. The screen read shows what the panel really displays. The engine uses the second to correct the first.
-2. **Edge sampling.** Each light gets a band along the closest edge: 18% of the height at the top or bottom, 10% of the width on the sides. Vivid pixels weigh more than dull ones.
-3. **Fallback.** If the picture is protected, the TV's color statistics are read one edge at a time. A seven-zone setup refreshes in about 125 ms, and a Kalman filter fills the gaps.
-4. **HDMI.** The same statistics are used, but they never reach the kernel log on an HDMI input, so the app asks the TV's picture service for them. It aims at a new edge on every frame, shortens the fade to make up for the longer path, and corrects the brightness of HDR signals.
+1. **Two reads of the same picture.** The screen read shows what the panel really displays. The early read sees the video before the TV has processed it. The engine learns how one becomes the other, both in time and in color, and checks it on every image. If the early read is wrong, it is dropped at once and the lights follow the screen.
+2. **Pixel monitor (root).** The display driver can report the color of one pixel. The app moves this pixel along the edges in step with the scan of the screen, and reads several thousand points per second.
+3. **Capture service (no root).** The app asks the TV's capture service for tiny pictures of 128 by 72 pixels, using the TV's own debugging account.
+4. **Edge sampling.** Each light gets a band along the closest edge: 15% of the height at the top or bottom, 16% of the width on the sides. Black bars are found and skipped.
 5. **Streaming.** Colors go to the bridge through the Hue Entertainment API over DTLS.
 
-**About DRM and HDCP:** LumaSync TV does not bypass or remove copy protection. It only reads color statistics for each zone, never the picture, and it does not record anything.
-
-**About the HDMI read:** it uses a numbered command of the TV's picture service, and that number could mean something else on another TV. The app first compares the fingerprint of the service with the one from the tested TV. If they differ, it sends nothing and HDMI stays unsupported.
-
-**About the early read:** the TV's capture tool refuses it in some cases. The app makes a local copy of that tool and skips one check (4 bytes). It verifies the checksum first and does without the early read if the tool is a different version. No vendor binary is distributed here.
+**About DRM and HDCP:** LumaSync TV does not bypass or remove copy protection. It only reads scattered points along the edges, turns them into one average color per light, and does not record anything.
 
 ### Project layout
 
@@ -175,14 +181,18 @@ flowchart TB
 ├── java/app/lumasync/tv/
 │   ├── HueEngine.java       Color engine, light mapping, self-test
 │   ├── HueNet.java          Pairing, Hue REST API and DTLS streaming
-│   ├── SyncService.java     Capture, fallback and streaming threads
-│   ├── Compteur.java        Color statistics for HDMI inputs, runs as root
+│   ├── SyncService.java     Reading and streaming threads
+│   ├── Capture.java         Talks to the capture service, without root
+│   ├── Adb.java             Minimal adb client, without root
 │   └── MainActivity.java    TV interface
 ├── native/
-│   ├── capture.c            Reads frames from the capture hardware
-│   ├── bords.h              Edge colors and black bar detection
+│   ├── pixel.c              Reads the edges with the pixel monitor, with root
+│   ├── capture.c            Reads the pictures of the capture service, without root
+│   ├── edges.h              Edge colors and black bar detection
+│   ├── test_edges.c         Tests edges.h
+│   ├── test_pixel.c         Tests pixel.c against a simulated screen
 │   └── elf.py               Minimal linker, replaces the NDK
-├── res/                     App images and icons
+├── res/                     App images, icons and texts, in English and French
 └── docs/                    Images for this page
 ```
 
@@ -190,12 +200,20 @@ flowchart TB
 
 ```sh
 # Edge colors and black bars
-clang -O2 -Wall -Wno-misleading-indentation native/test_bords.c -o /tmp/test_bords && /tmp/test_bords
+clang -O2 -Wall native/test_edges.c -o /tmp/test_edges && /tmp/test_edges
+
+# Pixel reader, against a simulated screen (a minute or two)
+clang -O2 -w native/test_pixel.c -o /tmp/test_pixel -lm && /tmp/test_pixel
 
 # Color engine
 javac -encoding UTF-8 -d /tmp/lumasync java/app/lumasync/tv/HueEngine.java
 java -ea -cp /tmp/lumasync app.lumasync.tv.HueEngine
+
+# adb client, against a simulated TV (after ./build.sh)
+java -ea -cp build/classes app.lumasync.tv.Adb
 ```
+
+Each test ends with a line that says `OK`. The simulated screen is random, so a check can fail by chance: the pixel reader test then starts again with other numbers, up to eight runs in all.
 
 ## Troubleshooting
 
@@ -207,65 +225,78 @@ adb logcat -s LumaSync
 
 | Log message | Meaning |
 |---|---|
-| `image entière en avance` | Best mode: early read and screen read are both active |
-| `image entière` | Screen read only, so lights react slightly later |
-| `vidéo protégée ou absente` | Fallback mode (protected video or HDMI), or nothing is playing |
-| `journal vide : lecture par le service image` | HDMI input detected, switching to the HDMI read |
-| `lecture HDMI impossible sur cette TV` | The picture service is not the one that was tested, so HDMI is not supported |
-| `reconnexion...` | The bridge is unreachable or still closing the previous session |
+| `pixel monitor, early read` | Best mode: early read and screen read are both active |
+| `pixel monitor` | Screen read only, so lights react slightly later |
+| `capture service`, `capture service, early read` | The same two modes, without root |
+| `nothing to read` | Nothing is playing, the video is protected and the TV is not rooted, or the app has no access to the picture |
+| `pixel monitor stopped` … `this TV has none` | The pixel monitor does not work on this TV. The app falls back to the capture service |
+| `waiting: another app controls the lights` | A Hue Sync Box or another app is using the lights. LumaSync TV takes over as soon as it stops |
+| `reconnecting...` | The bridge is unreachable or still closing the previous session |
+| `access removed`, `area deleted` | The bridge no longer knows LumaSync TV, or the area was deleted in the Hue app. The app says what to do |
 
 <details>
 <summary><b>The lights don't react at all</b></summary>
 
-- Check that the TV is still rooted. Root is lost at every reboot.
+- Check that the TV is still rooted: a temporary root is lost at every reboot. The app says so at the top of the screen.
 - Check that LumaSync TV is allowed in your root manager.
+- Without root, check that USB debugging is on, that you accepted the TV's request (open LumaSync TV again to get it back), and that the video is not protected.
 - Stop any other app or device that syncs with the bridge. It only accepts one sync session at a time.
 </details>
 
 <details>
-<summary><b>Colors are wrong right after switching to HDMI</b></summary>
+<summary><b>The app says "Lights already in use"</b></summary>
 
-Wait up to 10 seconds. The app needs that time to notice that the usual capture does not work on this input. If the colors stay wrong, check the logs for `lecture HDMI impossible sur cette TV`.
+A Hue Sync Box, or the Hue Sync app on a computer, is controlling the same lights. Stop it: LumaSync TV takes over by itself. Until then, the sync status is **Waiting**.
+</details>
+
+<details>
+<summary><b>The app says "This TV isn't supported"</b></summary>
+
+Neither the pixel monitor nor the capture service works on this TV. Please [open an issue](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues) with its model, its firmware version and the logs.
+</details>
+
+<details>
+<summary><b>Sync does not come back by itself</b></summary>
+
+- After the TV restarts, open LumaSync TV once: nothing starts it when the TV boots. If your root is temporary, root the TV again first. Standby is different: sync comes back when you turn the TV on.
+- Without root, TCL TVs can also keep Android from reviving an app that crashed. Open it again, or look in TCL's security app for **Permission Shield**, then **Auto Launch Permission**. This menu has not been tried on the test TV.
 </details>
 
 <details>
 <summary><b>The app does not find the bridge</b></summary>
 
 - Check that the bridge is powered on and on the same network as the TV.
-- Choose **Saisir l’adresse** and enter the bridge address. You can find it in the Hue app, in the bridge settings.
-</details>
-
-<details>
-<summary><b>Colors are less precise in every app, even YouTube</b></summary>
-
-The TV only has three capture circuits, and they can get stuck. Reboot the TV to free them, then root it again. You can also try restarting the capture service, which worked on the 55C745:
-
-```sh
-adb shell "su -c 'setprop ctl.restart capture-hal-1-0'"
-```
+- Choose **Enter address** and type the bridge address. You can find it in the Hue app, in the bridge settings.
 </details>
 
 <details>
 <summary><b>The lights are early or late</b></summary>
 
-Try another intensity level first: higher levels fade faster. The 68 ms lead was measured on the 55C745, so other models may need a different value for `AVANCE` in `HueEngine.java`.
+The app sends colors 75 ms before the screen shows them, to make up for the delay of the bridge and of the lights. You can change this while a video is playing, with a rooted TV: use a higher number if the lights are late, a lower one if they are early.
+
+```sh
+adb shell "su -c 'am startservice --user 0 -n app.lumasync.tv/.SyncService --ei lightLead 75'"
+```
+
+The style matters too: **Game** is the fastest, **Comfort** and **Relax** are slow on purpose.
 </details>
 
 ## Known limitations
 
 - Tested by one person, on one TV model.
 - The app accepts the bridge's certificate without verifying it. Use it on a network you trust.
-- HDMI was tested with one device, and only works on TVs with the same picture service as the 55C745.
-- Over HDMI, one edge is measured per frame, so lights react a little later than with YouTube.
-- In fallback mode and over HDMI, black bars are not detected. The top and bottom 14% of the screen are always skipped.
+- When a video starts at 24 or 25 images per second, the lights follow the screen for up to half a second before the early read takes over.
+- After several videos closed right after opening, the test TV shows light video (SDR, up to 1080p and 30 images per second) through its graphics chip. The early read sees nothing there, so the lights follow the screen, 10 to 20 ms behind it, until the TV restarts.
+- Dark grey bars, instead of black ones, leave a faint glow.
+- Dolby Vision works, but its colors were not calibrated.
 
 ## Contributing
 
 Issues and pull requests are welcome. The most useful contributions right now:
 
-- **Compatibility reports** for other TCL models: model, firmware version, root method, and the result of the check above
-- **Translations** of the interface
-- **Feedback on streaming apps** other than Netflix and YouTube
+- **Compatibility reports** for other TCL models: model, firmware version, root method, and what the logs say
+- **Translations** of the interface: translate `res/values/strings.xml` into `res/values-<language code>/strings.xml`, then add the language to the settings menu in `MainActivity.java`
+- **Feedback on streaming apps** not listed in [Compatibility](#compatibility)
 - **Feedback on HDMI devices**: consoles, players, TV boxes, computers, 120 Hz and VRR
 
 Before posting logs or screenshots, remove your bridge address, your keys and the names of your rooms.
@@ -277,6 +308,7 @@ Created and maintained by [@Jeeesuuus](https://github.com/Jeeesuuus).
 ## Acknowledgments
 
 - [Philiphall6](https://github.com/Philiphall6), for the TCL root and root manager used during testing
+- [HyperionCapture](https://github.com/PatrikTheDev/HyperionCapture), for its notes on the MediaTek capture service, which the mode without root relies on
 - [Bouncy Castle](https://www.bouncycastle.org/), for DTLS. It keeps its own license, see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 ## License
