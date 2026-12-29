@@ -39,7 +39,7 @@ Everything runs on the TV itself. There is no computer to leave on and no HDMI b
 </p>
 
 > [!WARNING]
-> So far, LumaSync TV has been tested on **one TV only: the TCL 55C745**. Root is needed for protected video and for the best timing. Read [Compatibility](#compatibility) before you start.
+> So far, LumaSync TV has been tested on **one TV only: the TCL 55C745, X2 version**. Other TCL models have the same chip, but LumaSync TV has not been tried on them. Root is needed for protected video and for the best timing. Read [Compatibility](#compatibility) before you start.
 
 ## Features
 
@@ -69,11 +69,15 @@ Bridge and room names are examples.
 
 ## Compatibility
 
-| TV | Firmware | Root | Status |
-|---|---|---|---|
-| **TCL 55C745** | Android 14, `V8-T653T01-LF1V643` | GhostLock + ReSukiSU | ✅ Tested |
-| Other TCL models | – | – | ❔ Not tested |
-| Other brands | – | – | ❔ Not tested, unlikely to work as is |
+| TV | With root | Without root |
+|---|---|---|
+| **TCL 55C745, X2 version**<br>Android 14, `V8-T653T01-LF1V643` | ✅ Tested, with GhostLock + ReSukiSU | ✅ Tested |
+| TCL 55C7K, 55C7L and C8L | ❔ Not tested | ❔ Not tested, very likely to work: [HyperionCapture](https://github.com/PatrikTheDev/HyperionCapture) or [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) already reads the picture there through the same service |
+| [TCL models with the same chip](#tcl-models-with-the-same-chip) | ❔ Not tested | ❔ Not tested, likely to work |
+| TCL C745 and C845, X1 version | ❌ Different chip, not expected to work | ❌ Different chip, not expected to work |
+| Other brands | ❔ Not tested, unlikely to work as is | ❔ Not tested, unlikely to work as is |
+
+**Check your TV before you install.** Open **Settings > System > About**. You need Android 14 and a firmware version that starts with `V8-T653T01` or `V8-0012T01`. North American models have `T02` instead of `T01`, and the C8L has `V8-0015T01`. The model name is not enough: TCL sold the C745 and the C845 with two different chips, and only the X2 version has the right one.
 
 | Source | With root | Without root |
 |---|---|---|
@@ -83,9 +87,26 @@ Bridge and room names are examples.
 | HDMI devices, HDCP included | ✅ Works. Tested with a PlayStation 5 in 4K 60 Hz HDR, HDCP 2.2 on | ❔ Not tested |
 | HDMI at 120 Hz or with VRR | ❔ Not tested | ❔ Not tested |
 
-LumaSync TV relies on two parts found in MediaTek TVs: the pixel monitor of the display driver (with root) and the capture service (without root). It only asks them for colors, and changes none of the TV's settings. The quickest check is to install the app, start a video and look at the [logs](#troubleshooting).
+LumaSync TV relies on two parts found in MediaTek TVs: the pixel monitor of the display driver (with root) and the capture service (without root). It only asks them for colors, and changes none of the TV's settings. The surest check is to install the app, start a video and look at the [logs](#troubleshooting).
 
 Colors were calibrated on the 55C745. On another panel, they may look slightly more or less vivid.
+
+### TCL models with the same chip
+
+Reports from owners of these exact models show the same chip as the 55C745, and Android 14. LumaSync TV has not been tried on any of them, so [your report](#contributing) would help.
+
+| Series | Models |
+|---|---|
+| C765, C805, C845, C855, C89 | 55C765X1, 50C805, 55C805, 55C845X2, 75C845X2, 65C855, 85C89B, 65C89K |
+| C6K, C7K, C8K | 55C6K, 65C6K, 85C6K, 55C61K, 50C7K, 55C7K, 65C7K, 50C71K, 55C69K, 75C81K, 85C81K |
+| C7L, RM7L | 55C7L, 65C7L, 85RM7L |
+| Q6C, Q7C, Q7D, QM8B, T8C | 55Q6C, 65Q6C, 98Q6C, 65Q7C, 55Q7D Pro, 65Q7D Pro, 50QM8B, 55QM8B, 85QM8B, 55T8C, 65T8C |
+| P745, P8K, P8L, MQLED80 | 98P745, 55P8K, 65P8L, 65P89L, 65MQLED80 |
+| North America | 55QM751G, 75QM751G, 65QM7K, 75QM8K, 55Q77K, 75T7, 55A400U (same chip, different firmware) |
+
+Other sizes often have the same chip, but not always: the 55P8K has it, the 75P8K does not. Some models look close but have a different chip, so they are not expected to work: 55C645, 55C655, 55C6KS, 55C735, 65C735, 65C935, 55P6K, 55P7K, 75P8K, 55Q651G, 55Q750G, 55QM5K.
+
+Sources: the [Clean Your TV](https://github.com/Gathin23/cleanyourtv/blob/main/examples/README.md) inventory, and the [root project](https://github.com/Philiphall6/ghostlock-tcl-T653T01-ROOT/issues) for the 65C855 and the 98P745.
 
 ### Tested formats
 
@@ -127,6 +148,8 @@ Download the APK from the [latest release](https://github.com/Jeeesuuus/lumasync
 adb connect TV_IP:5555
 adb install --user current LumaSyncTV-v0.2.0.apk
 ```
+
+If the connection is refused, see [Troubleshooting](#troubleshooting).
 
 ### 2. Give access to the picture
 
@@ -236,6 +259,21 @@ adb logcat -s LumaSync
 | `access removed`, `area deleted` | The bridge no longer knows LumaSync TV, or the area was deleted in the Hue app. The app says what to do |
 
 <details>
+<summary><b>The computer cannot connect to the TV</b></summary>
+
+On some TVs, such as the 65Q7D Pro and the 65C8L, USB debugging alone does not open port 5555. Turn on **Wireless debugging** in the developer options, start pairing a device, then use the code and the ports shown on the TV:
+
+```sh
+adb pair TV_IP:PAIRING_PORT
+adb connect TV_IP:CONNECTION_PORT
+adb tcpip 5555
+adb connect TV_IP:5555
+```
+
+Without root, LumaSync TV uses port 5555 too. If a restart closes it, do this again.
+</details>
+
+<details>
 <summary><b>The lights don't react at all</b></summary>
 
 - Check that the TV is still rooted: a temporary root is lost at every reboot. The app says so at the top of the screen.
@@ -312,6 +350,7 @@ Created and maintained by [@Jeeesuuus](https://github.com/Jeeesuuus).
 
 - [Philiphall6](https://github.com/Philiphall6), for the TCL root and root manager used during testing
 - [HyperionCapture](https://github.com/PatrikTheDev/HyperionCapture), for its notes on the MediaTek capture service, which the mode without root relies on
+- [Clean Your TV](https://github.com/Gathin23/cleanyourtv), for its inventory of TCL models
 - [Bouncy Castle](https://www.bouncycastle.org/), for DTLS. It keeps its own license, see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 ## License
