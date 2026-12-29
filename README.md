@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
   <img alt="Root recommended" src="https://img.shields.io/badge/root-recommended-important">
@@ -298,6 +299,8 @@ Issues and pull requests are welcome. The most useful contributions right now:
 - **Translations** of the interface: translate `res/values/strings.xml` into `res/values-<language code>/strings.xml`, then add the language to the settings menu in `MainActivity.java`
 - **Feedback on streaming apps** not listed in [Compatibility](#compatibility)
 - **Feedback on HDMI devices**: consoles, players, TV boxes, computers, 120 Hz and VRR
+
+To ask a question or share your results, join the [Discord server](https://discord.gg/dEUrHhsntb).
 
 Before posting logs or screenshots, remove your bridge address, your keys and the names of your rooms.
 
