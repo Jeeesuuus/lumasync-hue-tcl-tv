@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Philips Hue の照明を映像に連動させるアプリです。すべて TCL の Android TV 上で動きます。</b><br>
-  root があれば、DRM で保護された動画配信（Netflix、Disney+、HBO Max など）や、<br>
-  HDCP を有効にしたままのゲーム機、プレーヤー、TV ボックスなどの HDMI 機器にも連動します。
-</p>
-
-<p align="center">
-  <a href="#機能">機能</a> •
-  <a href="#スクリーンショット">スクリーンショット</a> •
-  <a href="#対応状況">対応状況</a> •
-  <a href="#はじめに">はじめに</a> •
-  <a href="#仕組み">仕組み</a> •
-  <a href="#トラブルシューティング">トラブルシューティング</a> •
-  <a href="#貢献する">貢献する</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>英語版からの翻訳です。英語版が先に更新されます。修正の提案を歓迎します。</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Philips Hue の照明を映像に連動させるアプリです。すべて TCL の Android TV 上で動きます。</b><br>
+  root があれば、DRM で保護された動画配信（Netflix、Disney+、HBO Max など）や、<br>
+  HDCP を有効にしたままのゲーム機、プレーヤー、TV ボックスなどの HDMI 機器にも連動します。
+</p>
+
+<p align="center">
+  <a href="#機能">機能</a> •
+  <a href="#スクリーンショット">スクリーンショット</a> •
+  <a href="#対応状況">対応状況</a> •
+  <a href="#はじめに">はじめに</a> •
+  <a href="#仕組み">仕組み</a> •
+  <a href="#トラブルシューティング">トラブルシューティング</a> •
+  <a href="#貢献する">貢献する</a>
 </p>
 
 ---

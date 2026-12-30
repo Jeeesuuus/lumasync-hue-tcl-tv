@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Synchronise vos lampes Philips Hue avec l'image, directement depuis une TV Android de TCL.</b><br>
-  Avec le root, l'app suit aussi les contenus protégés par DRM (Netflix, Disney+, HBO Max, etc.)<br>
-  et les appareils HDMI comme les consoles, les lecteurs et les box, en laissant le HDCP activé.
-</p>
-
-<p align="center">
-  <a href="#fonctions">Fonctions</a> •
-  <a href="#captures-décran">Captures d'écran</a> •
-  <a href="#compatibilité">Compatibilité</a> •
-  <a href="#pour-commencer">Pour commencer</a> •
-  <a href="#comment-ça-marche">Comment ça marche</a> •
-  <a href="#dépannage">Dépannage</a> •
-  <a href="#contribuer">Contribuer</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <b>Français</b> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>Traduit depuis la version anglaise, mise à jour en premier. Les corrections sont les bienvenues.</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Synchronise vos lampes Philips Hue avec l'image, directement depuis une TV Android de TCL.</b><br>
+  Avec le root, l'app suit aussi les contenus protégés par DRM (Netflix, Disney+, HBO Max, etc.)<br>
+  et les appareils HDMI comme les consoles, les lecteurs et les box, en laissant le HDCP activé.
+</p>
+
+<p align="center">
+  <a href="#fonctions">Fonctions</a> •
+  <a href="#captures-décran">Captures d'écran</a> •
+  <a href="#compatibilité">Compatibilité</a> •
+  <a href="#pour-commencer">Pour commencer</a> •
+  <a href="#comment-ça-marche">Comment ça marche</a> •
+  <a href="#dépannage">Dépannage</a> •
+  <a href="#contribuer">Contribuer</a>
 </p>
 
 ---

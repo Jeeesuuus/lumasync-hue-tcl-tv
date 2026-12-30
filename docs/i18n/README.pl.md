@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Synchronizuje światła Philips Hue z obrazem, w całości na telewizorze TCL z Android TV.</b><br>
-  Z rootem podąża też za streamingiem chronionym DRM (Netflix, Disney+, HBO Max i inne)<br>
-  oraz za urządzeniami HDMI, takimi jak konsole, odtwarzacze i przystawki TV, przy włączonym HDCP.
-</p>
-
-<p align="center">
-  <a href="#funkcje">Funkcje</a> •
-  <a href="#zrzuty-ekranu">Zrzuty ekranu</a> •
-  <a href="#zgodność">Zgodność</a> •
-  <a href="#pierwsze-kroki">Pierwsze kroki</a> •
-  <a href="#jak-to-działa">Jak to działa</a> •
-  <a href="#rozwiązywanie-problemów">Rozwiązywanie problemów</a> •
-  <a href="#współtworzenie">Współtworzenie</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>Przetłumaczono z wersji angielskiej, która jest aktualizowana jako pierwsza. Poprawki są mile widziane.</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Synchronizuje światła Philips Hue z obrazem, w całości na telewizorze TCL z Android TV.</b><br>
+  Z rootem podąża też za streamingiem chronionym DRM (Netflix, Disney+, HBO Max i inne)<br>
+  oraz za urządzeniami HDMI, takimi jak konsole, odtwarzacze i przystawki TV, przy włączonym HDCP.
+</p>
+
+<p align="center">
+  <a href="#funkcje">Funkcje</a> •
+  <a href="#zrzuty-ekranu">Zrzuty ekranu</a> •
+  <a href="#zgodność">Zgodność</a> •
+  <a href="#pierwsze-kroki">Pierwsze kroki</a> •
+  <a href="#jak-to-działa">Jak to działa</a> •
+  <a href="#rozwiązywanie-problemów">Rozwiązywanie problemów</a> •
+  <a href="#współtworzenie">Współtworzenie</a>
 </p>
 
 ---

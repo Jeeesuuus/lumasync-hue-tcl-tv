@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Synchroniseert Philips Hue-lampen met het beeld, volledig op een TCL-tv met Android TV.</b><br>
-  Met root volgt de app ook streaming met DRM-beveiliging (Netflix, Disney+, HBO Max en meer)<br>
-  en HDMI-apparaten zoals consoles, spelers en tv-boxen, terwijl HDCP aan blijft.
-</p>
-
-<p align="center">
-  <a href="#functies">Functies</a> •
-  <a href="#schermafbeeldingen">Schermafbeeldingen</a> •
-  <a href="#compatibiliteit">Compatibiliteit</a> •
-  <a href="#aan-de-slag">Aan de slag</a> •
-  <a href="#zo-werkt-het">Zo werkt het</a> •
-  <a href="#problemen-oplossen">Problemen oplossen</a> •
-  <a href="#bijdragen">Bijdragen</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>Vertaald uit de Engelse versie, die als eerste wordt bijgewerkt. Correcties zijn welkom.</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Synchroniseert Philips Hue-lampen met het beeld, volledig op een TCL-tv met Android TV.</b><br>
+  Met root volgt de app ook streaming met DRM-beveiliging (Netflix, Disney+, HBO Max en meer)<br>
+  en HDMI-apparaten zoals consoles, spelers en tv-boxen, terwijl HDCP aan blijft.
+</p>
+
+<p align="center">
+  <a href="#functies">Functies</a> •
+  <a href="#schermafbeeldingen">Schermafbeeldingen</a> •
+  <a href="#compatibiliteit">Compatibiliteit</a> •
+  <a href="#aan-de-slag">Aan de slag</a> •
+  <a href="#zo-werkt-het">Zo werkt het</a> •
+  <a href="#problemen-oplossen">Problemen oplossen</a> •
+  <a href="#bijdragen">Bijdragen</a>
 </p>
 
 ---

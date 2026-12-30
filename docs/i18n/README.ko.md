@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Philips Hue 조명을 화면과 동기화하는 앱으로, 모든 것이 TCL Android TV에서 실행됩니다.</b><br>
-  루트 권한이 있으면 DRM으로 보호된 스트리밍(Netflix, Disney+, HBO Max 등)은 물론<br>
-  HDCP를 켜 둔 채로 콘솔, 플레이어, TV 박스 같은 HDMI 기기의 화면도 따라갑니다.
-</p>
-
-<p align="center">
-  <a href="#기능">기능</a> •
-  <a href="#스크린샷">스크린샷</a> •
-  <a href="#호환성">호환성</a> •
-  <a href="#시작하기">시작하기</a> •
-  <a href="#작동-원리">작동 원리</a> •
-  <a href="#문제-해결">문제 해결</a> •
-  <a href="#기여하기">기여하기</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <b>한국어</b> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>영어 버전을 번역한 문서입니다. 영어 버전이 먼저 업데이트됩니다. 수정 제안을 환영합니다.</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Philips Hue 조명을 화면과 동기화하는 앱으로, 모든 것이 TCL Android TV에서 실행됩니다.</b><br>
+  루트 권한이 있으면 DRM으로 보호된 스트리밍(Netflix, Disney+, HBO Max 등)은 물론<br>
+  HDCP를 켜 둔 채로 콘솔, 플레이어, TV 박스 같은 HDMI 기기의 화면도 따라갑니다.
+</p>
+
+<p align="center">
+  <a href="#기능">기능</a> •
+  <a href="#스크린샷">스크린샷</a> •
+  <a href="#호환성">호환성</a> •
+  <a href="#시작하기">시작하기</a> •
+  <a href="#작동-원리">작동 원리</a> •
+  <a href="#문제-해결">문제 해결</a> •
+  <a href="#기여하기">기여하기</a>
 </p>
 
 ---

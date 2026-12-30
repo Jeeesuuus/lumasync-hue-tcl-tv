@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Philips Hue ışıklarını görüntüyle eşitler, tamamen Android TV'li bir TCL televizyonda çalışır.</b><br>
-  Root ile DRM korumalı yayınları (Netflix, Disney+, HBO Max ve daha fazlası)<br>
-  ve HDCP açık kalırken konsol, oynatıcı, TV kutusu gibi HDMI cihazlarını da takip eder.
-</p>
-
-<p align="center">
-  <a href="#özellikler">Özellikler</a> •
-  <a href="#ekran-görüntüleri">Ekran görüntüleri</a> •
-  <a href="#uyumluluk">Uyumluluk</a> •
-  <a href="#başlarken">Başlarken</a> •
-  <a href="#nasıl-çalışır">Nasıl çalışır</a> •
-  <a href="#sorun-giderme">Sorun giderme</a> •
-  <a href="#katkıda-bulunma">Katkıda bulunma</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>İngilizce sürümden çevrilmiştir; önce İngilizce sürüm güncellenir. Düzeltmeleriniz memnuniyetle karşılanır.</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Philips Hue ışıklarını görüntüyle eşitler, tamamen Android TV'li bir TCL televizyonda çalışır.</b><br>
+  Root ile DRM korumalı yayınları (Netflix, Disney+, HBO Max ve daha fazlası)<br>
+  ve HDCP açık kalırken konsol, oynatıcı, TV kutusu gibi HDMI cihazlarını da takip eder.
+</p>
+
+<p align="center">
+  <a href="#özellikler">Özellikler</a> •
+  <a href="#ekran-görüntüleri">Ekran görüntüleri</a> •
+  <a href="#uyumluluk">Uyumluluk</a> •
+  <a href="#başlarken">Başlarken</a> •
+  <a href="#nasıl-çalışır">Nasıl çalışır</a> •
+  <a href="#sorun-giderme">Sorun giderme</a> •
+  <a href="#katkıda-bulunma">Katkıda bulunma</a>
 </p>
 
 ---

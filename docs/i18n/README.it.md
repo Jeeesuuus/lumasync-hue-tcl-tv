@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Sincronizza le luci Philips Hue con l'immagine, direttamente da una TV TCL con Android TV.</b><br>
-  Con il root segue anche lo streaming protetto da DRM (Netflix, Disney+, HBO Max e altri)<br>
-  e i dispositivi HDMI come console, lettori e TV box, lasciando attivo l'HDCP.
-</p>
-
-<p align="center">
-  <a href="#funzioni">Funzioni</a> •
-  <a href="#schermate">Schermate</a> •
-  <a href="#compatibilità">Compatibilità</a> •
-  <a href="#per-iniziare">Per iniziare</a> •
-  <a href="#come-funziona">Come funziona</a> •
-  <a href="#risoluzione-dei-problemi">Risoluzione dei problemi</a> •
-  <a href="#contribuire">Contribuire</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <a href="README.zh-CN.md">简体中文</a><br>
   <sub>Tradotto dalla versione inglese, che viene aggiornata per prima. Le correzioni sono benvenute.</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>Sincronizza le luci Philips Hue con l'immagine, direttamente da una TV TCL con Android TV.</b><br>
+  Con il root segue anche lo streaming protetto da DRM (Netflix, Disney+, HBO Max e altri)<br>
+  e i dispositivi HDMI come console, lettori e TV box, lasciando attivo l'HDCP.
+</p>
+
+<p align="center">
+  <a href="#funzioni">Funzioni</a> •
+  <a href="#schermate">Schermate</a> •
+  <a href="#compatibilità">Compatibilità</a> •
+  <a href="#per-iniziare">Per iniziare</a> •
+  <a href="#come-funziona">Come funziona</a> •
+  <a href="#risoluzione-dei-problemi">Risoluzione dei problemi</a> •
+  <a href="#contribuire">Contribuire</a>
 </p>
 
 ---

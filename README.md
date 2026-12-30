@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>Ambient light sync for Philips Hue, running entirely on a TCL Android TV.</b><br>
-  With root, it also follows DRM-protected streaming (Netflix, Disney+, HBO Max and more)<br>
-  and HDMI devices such as consoles, players and TV boxes, with HDCP left on.
-</p>
-
-<p align="center">
-  <a href="#features">Features</a> •
-  <a href="#screenshots">Screenshots</a> •
-  <a href="#compatibility">Compatibility</a> •
-  <a href="#getting-started">Getting started</a> •
-  <a href="#how-it-works">How it works</a> •
-  <a href="#troubleshooting">Troubleshooting</a> •
-  <a href="#contributing">Contributing</a>
-</p>
-
-<p align="center">
   <b>English</b> •
   <a href="docs/i18n/README.fr.md">Français</a> •
   <a href="docs/i18n/README.de.md">Deutsch</a> •
@@ -42,6 +26,24 @@
   <a href="docs/i18n/README.ja.md">日本語</a> •
   <a href="docs/i18n/README.ko.md">한국어</a> •
   <a href="docs/i18n/README.zh-CN.md">简体中文</a>
+</p>
+
+---
+
+<p align="center">
+  <b>Ambient light sync for Philips Hue, running entirely on a TCL Android TV.</b><br>
+  With root, it also follows DRM-protected streaming (Netflix, Disney+, HBO Max and more)<br>
+  and HDMI devices such as consoles, players and TV boxes, with HDCP left on.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
+  <a href="#compatibility">Compatibility</a> •
+  <a href="#getting-started">Getting started</a> •
+  <a href="#how-it-works">How it works</a> •
+  <a href="#troubleshooting">Troubleshooting</a> •
+  <a href="#contributing">Contributing</a>
 </p>
 
 ---

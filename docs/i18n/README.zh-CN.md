@@ -13,22 +13,6 @@
 </p>
 
 <p align="center">
-  <b>让 Philips Hue 灯光与画面同步，完全在搭载 Android TV 的 TCL 电视上运行。</b><br>
-  获取 root 后，还能跟随受 DRM 保护的流媒体（Netflix、Disney+、HBO Max 等）<br>
-  以及游戏机、播放器、电视盒子等 HDMI 设备，无需关闭 HDCP。
-</p>
-
-<p align="center">
-  <a href="#功能">功能</a> •
-  <a href="#截图">截图</a> •
-  <a href="#兼容性">兼容性</a> •
-  <a href="#开始使用">开始使用</a> •
-  <a href="#工作原理">工作原理</a> •
-  <a href="#疑难解答">疑难解答</a> •
-  <a href="#参与贡献">参与贡献</a>
-</p>
-
-<p align="center">
   <a href="../../README.md">English</a> •
   <a href="README.fr.md">Français</a> •
   <a href="README.de.md">Deutsch</a> •
@@ -43,6 +27,24 @@
   <a href="README.ko.md">한국어</a> •
   <b>简体中文</b><br>
   <sub>译自英文版，英文版会最先更新。欢迎指正。</sub>
+</p>
+
+---
+
+<p align="center">
+  <b>让 Philips Hue 灯光与画面同步，完全在搭载 Android TV 的 TCL 电视上运行。</b><br>
+  获取 root 后，还能跟随受 DRM 保护的流媒体（Netflix、Disney+、HBO Max 等）<br>
+  以及游戏机、播放器、电视盒子等 HDMI 设备，无需关闭 HDCP。
+</p>
+
+<p align="center">
+  <a href="#功能">功能</a> •
+  <a href="#截图">截图</a> •
+  <a href="#兼容性">兼容性</a> •
+  <a href="#开始使用">开始使用</a> •
+  <a href="#工作原理">工作原理</a> •
+  <a href="#疑难解答">疑难解答</a> •
+  <a href="#参与贡献">参与贡献</a>
 </p>
 
 ---
