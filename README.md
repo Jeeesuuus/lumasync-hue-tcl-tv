@@ -28,6 +28,22 @@
   <a href="#contributing">Contributing</a>
 </p>
 
+<p align="center">
+  <b>English</b> •
+  <a href="docs/i18n/README.fr.md">Français</a> •
+  <a href="docs/i18n/README.de.md">Deutsch</a> •
+  <a href="docs/i18n/README.es.md">Español</a> •
+  <a href="docs/i18n/README.it.md">Italiano</a> •
+  <a href="docs/i18n/README.pt-BR.md">Português</a> •
+  <a href="docs/i18n/README.nl.md">Nederlands</a><br>
+  <a href="docs/i18n/README.pl.md">Polski</a> •
+  <a href="docs/i18n/README.tr.md">Türkçe</a> •
+  <a href="docs/i18n/README.ru.md">Русский</a> •
+  <a href="docs/i18n/README.ja.md">日本語</a> •
+  <a href="docs/i18n/README.ko.md">한국어</a> •
+  <a href="docs/i18n/README.zh-CN.md">简体中文</a>
+</p>
+
 ---
 
 LumaSync TV reads the picture shown on your TV and streams matching colors to your Hue lights, about 60 times per second. Each light continues the part of the picture it sits next to, so the image seems to spill onto the wall.
@@ -217,7 +233,7 @@ flowchart TB
 │   ├── test_pixel.c         Tests pixel.c against a simulated screen
 │   └── elf.py               Minimal linker, replaces the NDK
 ├── res/                     App images, icons and texts, in English and French
-└── docs/                    Images for this page
+└── docs/                    Images and translations of this page
 ```
 
 ### Tests
