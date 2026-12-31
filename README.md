@@ -114,9 +114,9 @@ Colors were calibrated on the 55C745. On another panel, they may look slightly m
 
 The team checked these TVs with the people of the [Discord server](https://discord.gg/dEUrHhsntb). This table updates by itself.
 
-| TV | Root | Result |
-|---|---|---|
-| **TCL 55C745**<br>Android TV 14 | Root unknown | ✅ Works |
+| TV | Result |
+|---|---|
+| **TCL 55C745**<br>Android TV 14 | ✅ Works |
 <!-- /tv-reports -->
 
 ### TCL models with the same chip

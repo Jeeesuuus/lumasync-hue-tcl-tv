@@ -115,9 +115,9 @@ Les couleurs ont été réglées sur la 55C745. Sur une autre dalle, elles peuve
 
 L’équipe a vérifié ces TV avec les personnes du [serveur Discord](https://discord.gg/dEUrHhsntb). Ce tableau se met à jour tout seul.
 
-| TV | Root | Résultat |
-|---|---|---|
-| **TCL 55C745**<br>Android TV 14 | Root inconnu | ✅ Marche |
+| TV | Résultat |
+|---|---|
+| **TCL 55C745**<br>Android TV 14 | ✅ Marche |
 <!-- /tv-reports -->
 
 ### Modèles TCL avec la même puce
