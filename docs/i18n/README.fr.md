@@ -110,6 +110,16 @@ LumaSync TV s'appuie sur deux éléments présents dans les TV à puce MediaTek 
 
 Les couleurs ont été réglées sur la 55C745. Sur une autre dalle, elles peuvent paraître un peu plus ou un peu moins vives.
 
+<!-- tv-reports: written by the Discord bot, a change here is lost -->
+### TV vérifiées sur Discord
+
+L’équipe a vérifié ces TV avec les personnes du [serveur Discord](https://discord.gg/dEUrHhsntb). Ce tableau se met à jour tout seul.
+
+| TV | Root | Résultat |
+|---|---|---|
+| **TCL 55C745**<br>Android TV 14 | Root inconnu | ✅ Marche |
+<!-- /tv-reports -->
+
 ### Modèles TCL avec la même puce
 
 Des relevés de propriétaires de ces modèles exacts montrent la même puce que la 55C745, et Android 14. LumaSync TV n'a été essayée sur aucun d'eux, donc [votre retour](#contribuer) serait utile.
