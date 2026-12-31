@@ -110,13 +110,7 @@ LumaSync TV relies on two parts found in MediaTek TVs: the pixel monitor of the 
 Colors were calibrated on the 55C745. On another panel, they may look slightly more or less vivid.
 
 <!-- tv-reports: written by the Discord bot, a change here is lost -->
-### TVs checked on Discord
 
-The team checked these TVs with the people of the [Discord server](https://discord.gg/dEUrHhsntb). This table updates by itself.
-
-| TV | Result |
-|---|---|
-| **TCL 55C745**<br>Android TV 14 | ✅ Works |
 <!-- /tv-reports -->
 
 ### TCL models with the same chip
