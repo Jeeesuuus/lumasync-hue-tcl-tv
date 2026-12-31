@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tv?label=download&color=8A3FFC"></a>
   <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
@@ -161,7 +161,7 @@ Bu proje resmî olarak `V643` yazılımlı TCL C855 içindir. Burada kullanılan
 
 ### 1. Kurulum
 
-APK dosyasını [en son sürümden](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest) indirin, ardından bilgisayarınızdan kurun:
+APK dosyasını [en son sürümden](https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest) indirin, ardından bilgisayarınızdan kurun:
 
 ```sh
 adb connect TV_IP:5555
@@ -191,8 +191,8 @@ Eşitleme hemen başlar ve uygulamayı her açtığınızda yeniden başlar. Bun
 JDK 17, Python 3, clang, `zip`, `curl` ve Android SDK 34 (build-tools 34.0.0) ile macOS veya Linux (x86-64) gerekir. Derleme macOS ve Ubuntu 22.04'te test edildi. Windows'ta WSL çalışabilir, ancak test edilmedi.
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
-cd lumasync-hue-tcl-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tv.git
+cd lumasync-hue-tv
 ./build.sh                           # build/LumaSyncTV.apk dosyasını oluşturur
 TV=TV_IP:5555 ./build.sh install     # oluşturur ve televizyona kurar
 ```
@@ -310,7 +310,7 @@ Bir Hue Sync Box veya bir bilgisayardaki Hue Sync uygulaması aynı ışıkları
 <details>
 <summary><b>Uygulama "This TV isn't supported" diyor</b></summary>
 
-Bu televizyonda ne piksel izleyicisi ne de yakalama hizmeti çalışıyor. Lütfen model, yazılım sürümü ve günlüklerle birlikte [bir issue açın](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues).
+Bu televizyonda ne piksel izleyicisi ne de yakalama hizmeti çalışıyor. Lütfen model, yazılım sürümü ve günlüklerle birlikte [bir issue açın](https://github.com/Jeeesuuus/lumasync-hue-tv/issues).
 </details>
 
 <details>

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tv?label=download&color=8A3FFC"></a>
   <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
@@ -161,7 +161,7 @@ LumaSync TV 依靠采用 MediaTek 芯片的电视中的两个组件：显示驱�
 
 ### 1. 安装
 
-从[最新版本](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest)下载 APK，然后从电脑安装到电视：
+从[最新版本](https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest)下载 APK，然后从电脑安装到电视：
 
 ```sh
 adb connect TV_IP:5555
@@ -191,8 +191,8 @@ adb install --user current LumaSyncTV-v0.2.0.apk
 需要 macOS 或 Linux（x86-64），并安装 JDK 17、Python 3、clang、`zip`、`curl` 和 Android SDK 34（build-tools 34.0.0）。构建已在 macOS 和 Ubuntu 22.04 上测试。在 Windows 上，WSL 也许可用，但未经测试。
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
-cd lumasync-hue-tcl-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tv.git
+cd lumasync-hue-tv
 ./build.sh                           # 构建 build/LumaSyncTV.apk
 TV=TV_IP:5555 ./build.sh install     # 构建并安装到电视
 ```
@@ -310,7 +310,7 @@ Hue Sync Box 或电脑上的 Hue Sync 应用正在控制同一批灯。请将其
 <details>
 <summary><b>应用显示“This TV isn't supported”</b></summary>
 
-像素监视器和捕获服务在这台电视上都不可用。请[提交 issue](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues)，并附上型号、固件版本和日志。
+像素监视器和捕获服务在这台电视上都不可用。请[提交 issue](https://github.com/Jeeesuuus/lumasync-hue-tv/issues)，并附上型号、固件版本和日志。
 </details>
 
 <details>

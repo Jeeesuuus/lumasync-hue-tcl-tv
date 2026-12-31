@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tv?label=download&color=8A3FFC"></a>
   <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
@@ -161,7 +161,7 @@ Dat project is officieel bedoeld voor de TCL C855 met firmware `V643`. De 55C745
 
 ### 1. Installeren
 
-Download de APK van de [nieuwste versie](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest) en installeer die vanaf je computer:
+Download de APK van de [nieuwste versie](https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest) en installeer die vanaf je computer:
 
 ```sh
 adb connect TV_IP:5555
@@ -191,8 +191,8 @@ De synchronisatie start meteen, en start opnieuw elke keer dat je de app opent. 
 Je hebt macOS of Linux (x86-64) nodig, met JDK 17, Python 3, clang, `zip`, `curl` en Android SDK 34 (build-tools 34.0.0). Het compileren is getest op macOS en Ubuntu 22.04. Op Windows werkt WSL misschien, maar dat is niet getest.
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
-cd lumasync-hue-tcl-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tv.git
+cd lumasync-hue-tv
 ./build.sh                           # maakt build/LumaSyncTV.apk
 TV=TV_IP:5555 ./build.sh install     # maakt en installeert op de tv
 ```
@@ -310,7 +310,7 @@ Een Hue Sync Box, of de Hue Sync-app op een computer, bestuurt dezelfde lampen. 
 <details>
 <summary><b>De app zegt "This TV isn't supported"</b></summary>
 
-De pixelmonitor en de opnamedienst werken allebei niet op deze tv. [Open een issue](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues) met het model, de firmwareversie en de logs.
+De pixelmonitor en de opnamedienst werken allebei niet op deze tv. [Open een issue](https://github.com/Jeeesuuus/lumasync-hue-tv/issues) met het model, de firmwareversie en de logs.
 </details>
 
 <details>

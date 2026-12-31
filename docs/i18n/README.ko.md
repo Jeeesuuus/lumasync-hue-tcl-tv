@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tv?label=download&color=8A3FFC"></a>
   <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
@@ -161,7 +161,7 @@ LumaSync TV는 MediaTek 칩을 쓰는 TV에 있는 두 가지 요소를 이용�
 
 ### 1. 설치
 
-[최신 릴리스](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest)에서 APK를 내려받은 다음 컴퓨터에서 설치하세요:
+[최신 릴리스](https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest)에서 APK를 내려받은 다음 컴퓨터에서 설치하세요:
 
 ```sh
 adb connect TV_IP:5555
@@ -191,8 +191,8 @@ adb install --user current LumaSyncTV-v0.2.0.apk
 JDK 17, Python 3, clang, `zip`, `curl`, Android SDK 34(build-tools 34.0.0)가 설치된 macOS 또는 Linux(x86-64)가 필요합니다. 빌드는 macOS와 Ubuntu 22.04에서 테스트했습니다. Windows에서는 WSL로 될 수도 있지만 테스트하지 않았습니다.
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
-cd lumasync-hue-tcl-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tv.git
+cd lumasync-hue-tv
 ./build.sh                           # build/LumaSyncTV.apk 빌드
 TV=TV_IP:5555 ./build.sh install     # 빌드하고 TV에 설치
 ```
@@ -310,7 +310,7 @@ Hue Sync Box 또는 컴퓨터의 Hue Sync 앱이 같은 조명을 제어하고 �
 <details>
 <summary><b>앱에 "This TV isn't supported"가 표시될 때</b></summary>
 
-이 TV에서는 픽셀 모니터도 캡처 서비스도 작동하지 않습니다. 모델, 펌웨어 버전, 로그를 적어 [이슈를 열어 주세요](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues).
+이 TV에서는 픽셀 모니터도 캡처 서비스도 작동하지 않습니다. 모델, 펌웨어 버전, 로그를 적어 [이슈를 열어 주세요](https://github.com/Jeeesuuus/lumasync-hue-tv/issues).
 </details>
 
 <details>

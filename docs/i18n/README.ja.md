@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tv?label=download&color=8A3FFC"></a>
   <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
@@ -161,7 +161,7 @@ LumaSync TV は、MediaTek チップのテレビにある 2 つの仕組みを�
 
 ### 1. インストール
 
-[最新リリース](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest)から APK をダウンロードし、パソコンからインストールします。
+[最新リリース](https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest)から APK をダウンロードし、パソコンからインストールします。
 
 ```sh
 adb connect TV_IP:5555
@@ -191,8 +191,8 @@ adb install --user current LumaSyncTV-v0.2.0.apk
 JDK 17、Python 3、clang、`zip`、`curl`、Android SDK 34（build-tools 34.0.0）を入れた macOS または Linux（x86-64）が必要です。ビルドは macOS と Ubuntu 22.04 でテストしています。Windows では WSL で動くかもしれませんが、テストしていません。
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
-cd lumasync-hue-tcl-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tv.git
+cd lumasync-hue-tv
 ./build.sh                           # build/LumaSyncTV.apk を作成
 TV=TV_IP:5555 ./build.sh install     # 作成してテレビにインストール
 ```
@@ -310,7 +310,7 @@ Hue Sync Box、またはパソコンの Hue Sync アプリが同じ照明を操�
 <details>
 <summary><b>アプリに「This TV isn't supported」と表示される</b></summary>
 
-このテレビでは、ピクセルモニターもキャプチャーサービスも動きません。機種名、ファームウェアのバージョン、ログを添えて [issue を作成](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues)してください。
+このテレビでは、ピクセルモニターもキャプチャーサービスも動きません。機種名、ファームウェアのバージョン、ログを添えて [issue を作成](https://github.com/Jeeesuuus/lumasync-hue-tv/issues)してください。
 </details>
 
 <details>

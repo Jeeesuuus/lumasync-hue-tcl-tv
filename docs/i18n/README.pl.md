@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tcl-tv?label=download&color=8A3FFC"></a>
+  <a href="https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/Jeeesuuus/lumasync-hue-tv?label=download&color=8A3FFC"></a>
   <a href="https://discord.gg/dEUrHhsntb"><img alt="Join the Discord server" src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white"></a><br>
   <a href="../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform: Android TV 14" src="https://img.shields.io/badge/platform-Android%20TV%2014-3DDC84?logo=android&logoColor=white">
@@ -161,7 +161,7 @@ Ten projekt jest oficjalnie przeznaczony dla TCL C855 z oprogramowaniem `V643`. 
 
 ### 1. Instalacja
 
-Pobierz plik APK z [najnowszej wersji](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/releases/latest), a potem zainstaluj go z komputera:
+Pobierz plik APK z [najnowszej wersji](https://github.com/Jeeesuuus/lumasync-hue-tv/releases/latest), a potem zainstaluj go z komputera:
 
 ```sh
 adb connect TV_IP:5555
@@ -191,8 +191,8 @@ Synchronizacja rusza od razu i włącza się ponownie przy każdym otwarciu apli
 Potrzebny jest macOS lub Linux (x86-64) z JDK 17, Python 3, clang, `zip`, `curl` i Android SDK 34 (build-tools 34.0.0). Budowanie sprawdzono na macOS i Ubuntu 22.04. W systemie Windows WSL może zadziałać, ale nie było to sprawdzane.
 
 ```sh
-git clone https://github.com/Jeeesuuus/lumasync-hue-tcl-tv.git
-cd lumasync-hue-tcl-tv
+git clone https://github.com/Jeeesuuus/lumasync-hue-tv.git
+cd lumasync-hue-tv
 ./build.sh                           # tworzy build/LumaSyncTV.apk
 TV=TV_IP:5555 ./build.sh install     # tworzy i instaluje na telewizorze
 ```
@@ -310,7 +310,7 @@ Hue Sync Box albo aplikacja Hue Sync na komputerze steruje tymi samymi światła
 <details>
 <summary><b>Aplikacja pokazuje „This TV isn't supported”</b></summary>
 
-Na tym telewizorze nie działa ani monitor pikseli, ani usługa przechwytywania. [Otwórz zgłoszenie](https://github.com/Jeeesuuus/lumasync-hue-tcl-tv/issues) i podaj model, wersję oprogramowania oraz logi.
+Na tym telewizorze nie działa ani monitor pikseli, ani usługa przechwytywania. [Otwórz zgłoszenie](https://github.com/Jeeesuuus/lumasync-hue-tv/issues) i podaj model, wersję oprogramowania oraz logi.
 </details>
 
 <details>
